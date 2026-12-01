@@ -47,6 +47,26 @@ const EVENT_TEMPLATE: Record<string, string> = {
   // as event_date, so a new Brooklyn date needs no new template.
   "riddim-kompa-brooklyn-2026-10-10": "template_pq0dq1h",
   "riddim-kompa-brooklyn-2026-11-21": "template_pq0dq1h",
+  // Both Winter Blues dates share one template. It names no venue of its own,
+  // so venue_name / venue_address / map_url ride in from WB_VENUE below —
+  // without them a Brooklyn guest is sent the West Hempstead address.
+  "winter-blues-brooklyn-2027-01-23": "template_zlyv5e4",
+  "winter-blues-valley-2027-01-31": "template_zlyv5e4",
+};
+// The venue, for templates shared by two rooms. An event listed in
+// EVENT_TEMPLATE whose template needs a venue MUST appear here too, or the
+// email goes out with the address line blank.
+const VENUE: Record<string, { name: string; addr: string; map: string }> = {
+  "winter-blues-brooklyn-2027-01-23": {
+    name: "Maison Luxe Pilates & Wellness",
+    addr: "958 Lafayette Ave, Brooklyn, NY 11221",
+    map: "https://maps.google.com/?q=958+Lafayette+Ave+Brooklyn+NY+11221",
+  },
+  "winter-blues-valley-2027-01-31": {
+    name: "Valley Studio",
+    addr: "45 Cherry Valley Ave, West Hempstead, NY 11552",
+    map: "https://maps.google.com/?q=45+Cherry+Valley+Ave+West+Hempstead+NY+11552",
+  },
 };
 const RECEIPT_PREFIX: Record<string, string> = {
   "riddim-kompa-reformer-2026-09-13": "RK",
@@ -56,6 +76,10 @@ const RECEIPT_PREFIX: Record<string, string> = {
   "turkey-burn-2026-11-28": "TB28",
   "riddim-kompa-brooklyn-2026-10-10": "RKO10",
   "riddim-kompa-brooklyn-2026-11-21": "RKN21",
+  // "WB", matching the manual roster button, so a guest confirmed by hand and
+  // one confirmed by Stripe quote the same receipt code back to you.
+  "winter-blues-brooklyn-2027-01-23": "WB",
+  "winter-blues-valley-2027-01-31": "WB",
 };
 const SESSION_META: Record<string, { time: string; arrival: string; cal: string }> = {
   "1pm":    { time: "1:00 PM",  arrival: "12:55 PM", cal: "https://book.auricmovement.com/calendar/add/?e=riddim-kompa-west-hempstead-1pm" },
@@ -81,12 +105,20 @@ const SESSION_META: Record<string, { time: string; arrival: string; cal: string 
   "n1":      { time: "1:00 PM", arrival: "12:55 PM", cal: "https://book.auricmovement.com/calendar/add/?e=riddim-kompa-nov21-1pm" },
   "n2":      { time: "2:00 PM", arrival: "1:55 PM", cal: "https://book.auricmovement.com/calendar/add/?e=riddim-kompa-nov21-2pm" },
   "n3":      { time: "3:00 PM", arrival: "2:55 PM", cal: "https://book.auricmovement.com/calendar/add/?e=riddim-kompa-nov21-3pm" },
+  "wb23_1230": { time: "12:30 PM", arrival: "12:25 PM", cal: "https://book.auricmovement.com/calendar/add/?e=winter-blues-bk-1230pm" },
+  "wb23_130":  { time: "1:30 PM",  arrival: "1:25 PM",  cal: "https://book.auricmovement.com/calendar/add/?e=winter-blues-bk-130pm" },
+  "wb23_230":  { time: "2:30 PM",  arrival: "2:25 PM",  cal: "https://book.auricmovement.com/calendar/add/?e=winter-blues-bk-230pm" },
+  "wb31_1030": { time: "10:30 AM", arrival: "10:25 AM", cal: "https://book.auricmovement.com/calendar/add/?e=winter-blues-vs-1030am" },
+  "wb31_1130": { time: "11:30 AM", arrival: "11:25 AM", cal: "https://book.auricmovement.com/calendar/add/?e=winter-blues-vs-1130am" },
+  "wb31_1230": { time: "12:30 PM", arrival: "12:25 PM", cal: "https://book.auricmovement.com/calendar/add/?e=winter-blues-vs-1230pm" },
 };
 // Pre- and Post-Turkey Burn share one template, so the email has to be told
 // which one it is as well as when.
 const EVENT_NAME: Record<string, string> = {
   "turkey-burn-2026-11-22": "Pre-Turkey Burn",
   "turkey-burn-2026-11-28": "Post-Turkey Burn",
+  "winter-blues-brooklyn-2027-01-23": "Winter Blues",
+  "winter-blues-valley-2027-01-31": "Winter Blues",
 };
 const EVENT_DATE: Record<string, string> = {
   "riddim-kompa-reformer-2026-09-13": "Sunday, September 13th",
@@ -96,6 +128,8 @@ const EVENT_DATE: Record<string, string> = {
   "halloween-creek-2026-10-24": "Saturday, October 24th",
   "turkey-burn-2026-11-22": "Sunday, November 22nd",
   "turkey-burn-2026-11-28": "Saturday, November 28th",
+  "winter-blues-brooklyn-2027-01-23": "Saturday, January 23rd",
+  "winter-blues-valley-2027-01-31": "Sunday, January 31st",
 };
 // When each event actually happens. Used to ignore rows for events that are
 // already over: a payment landing today is never settling a booking for a class
@@ -110,6 +144,8 @@ const EVENT_ON: Record<string, string> = {
   "riddim-kompa-brooklyn-2026-11-21": "2026-11-21",
   "turkey-burn-2026-11-22": "2026-11-22",
   "turkey-burn-2026-11-28": "2026-11-28",
+  "winter-blues-brooklyn-2027-01-23": "2027-01-23",
+  "winter-blues-valley-2027-01-31": "2027-01-31",
 };
 // Three days of slack, so a Stripe retry for a payment taken on the day of the
 // event still finds its row. An event NOT in the map is treated as current: a
@@ -120,12 +156,24 @@ function eventIsOver(event: string, now: Date): boolean {
   return new Date(on + "T23:59:59-04:00").getTime() < now.getTime() - 3 * 864e5;
 }
 
+// Templates whose HTML names no venue, because two dates share them. Any event
+// pointed at one of these needs a VENUE entry as well as an EVENT_TEMPLATE one.
+const TEMPLATE_NEEDS_VENUE = new Set(["template_zlyv5e4"]);
+
 const REFUND_TEXT = "All sales are final — no refunds or credits. Spot transfers to a friend are welcome up to 24 hours before the event — email auricmovement@outlook.com with both names.";
 
 async function sendConfirmation(row: Record<string, unknown>, amountCents: number) {
   const event = String(row.event ?? "");
   const templateId = EVENT_TEMPLATE[event];
   if (!templateId) return; // not a reformer event we send confirmations for — nothing to send
+  // A template shared by two rooms names no venue in its own HTML, so the venue
+  // has to be passed in. Throw rather than send a confirmation with an empty
+  // address block: Stripe retries, and the log names the event that needs a
+  // VENUE entry. This is the same refusal the manual roster button makes.
+  const venue = VENUE[event];
+  if (TEMPLATE_NEEDS_VENUE.has(templateId) && !venue) {
+    throw new Error(`${event} uses venue-less template ${templateId} but has no VENUE entry — add one`);
+  }
   if (templateId.startsWith("REPLACE")) {
     // The event is listed but its template was never created, so this buyer
     // would silently get nothing. Throw: Stripe retries, and the log says why.
@@ -145,6 +193,9 @@ async function sendConfirmation(row: Record<string, unknown>, amountCents: numbe
     arrival_time: sess.arrival,
     class_time: sess.time,
     calendar_url: sess.cal,
+    venue_name: venue?.name ?? "",
+    venue_address: venue?.addr ?? "",
+    map_url: venue?.map ?? "",
     receipt_amount: amount,
     receipt_code: `${RECEIPT_PREFIX[event] ?? "AURIC"}-${row.id}`,
     receipt_signed_as: row.signature ?? row.name ?? "",
