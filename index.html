@@ -5957,12 +5957,14 @@
                confirm box, rather than quietly sending wrong directions. -->
           <select id="getin-event" onchange="rfGetInVenueNote()" style="width:100%;padding:.5rem .75rem;border:1px solid var(--border);border-radius:10px;font-family:'Jost',sans-serif;font-size:.82rem;background:#fff;color:#3d322a;">
             <optgroup label="Valley Studio — the photos match">
+              <option value="winter-blues-valley-2027-01-31" data-valley="1">New Year: Same Rhythm &mdash; West Hempstead (Jan 31)</option>
               <option value="turkey-burn-2026-11-22" data-valley="1">Riddim &times; Kompa Pre-Turkey Burn (Nov 22)</option>
               <option value="turkey-burn-2026-11-28" data-valley="1">Post-Turkey Burn (Nov 28)</option>
               <option value="halloween-creek-2026-10-24" data-valley="1">Shhh&hellip; Quiet on the Creek (Oct 24)</option>
               <option value="riddim-kompa-reformer-2026-09-13" data-valley="1">Riddim &amp; Kompa &mdash; West Hempstead (Sep 13)</option>
             </optgroup>
             <optgroup label="Other venues — the photos will be wrong">
+              <option value="winter-blues-brooklyn-2027-01-23">New Year: Same Rhythm &mdash; Brooklyn (Jan 23)</option>
               <option value="riddim-kompa-brooklyn-2026-11-21">Riddim &amp; Kompa &mdash; Brooklyn (Nov 21)</option>
               <option value="riddim-kompa-brooklyn-2026-10-10">Riddim &amp; Kompa &mdash; Brooklyn (Oct 10)</option>
               <option value="riddim-kompa-brooklyn-2026-09-26">Riddim &amp; Kompa &mdash; Brooklyn (Sep 26)</option>
@@ -5988,6 +5990,8 @@
           <select id="wlc-event" onchange="wlcOnEventChange()" style="width:100%;padding:.5rem .75rem;border:1px solid var(--border);border-radius:10px;font-family:'Jost',sans-serif;font-size:.82rem;">
             <option value="riddim-kompa-brooklyn-2026-09-26" data-event-date="2026-09-26" data-past="true">Riddim &amp; Kompa &mdash; Brooklyn (Sep 26)</option>
             <option value="riddim-kompa-brooklyn-2026-10-10" data-event-date="2026-10-10">Riddim &amp; Kompa &mdash; Brooklyn (Oct 10)</option>
+            <option value="winter-blues-brooklyn-2027-01-23" data-event-date="2027-01-23">New Year: Same Rhythm &mdash; Brooklyn (Jan 23)</option>
+            <option value="winter-blues-valley-2027-01-31" data-event-date="2027-01-31">New Year: Same Rhythm &mdash; West Hempstead (Jan 31)</option>
             <option value="riddim-kompa-brooklyn-2026-11-21" data-event-date="2026-11-21">Riddim &amp; Kompa &mdash; Brooklyn (Nov 21)</option>
             <option value="halloween-creek-2026-10-24" data-event-date="2026-10-24">Shhh&hellip; Quiet on the Creek (Oct 24)</option>
             <option value="turkey-burn-2026-11-22" data-event-date="2026-11-22">Pre-Turkey Burn (Nov 22)</option>
@@ -6480,9 +6484,17 @@
           <input type="checkbox" data-event-badge="halloween" data-field="is_collab">
           <span>Shhh&hellip; Quiet on the Creek &mdash; Collab</span>
         </label>
-        <label class="mc-health-row" style="margin-bottom:0;">
+        <label class="mc-health-row" style="margin-bottom:.45rem;">
           <input type="checkbox" data-event-badge="turkey" data-field="is_collab">
           <span>Turkey Burn! &mdash; Collab</span>
+        </label>
+        <label class="mc-health-row" style="margin-bottom:.45rem;">
+          <input type="checkbox" data-event-badge="winter-bk" data-field="is_collab">
+          <span>New Year: Same Rhythm &mdash; Brooklyn &mdash; Collab</span>
+        </label>
+        <label class="mc-health-row" style="margin-bottom:0;">
+          <input type="checkbox" data-event-badge="winter-vs" data-field="is_collab">
+          <span>New Year: Same Rhythm &mdash; West Hempstead &mdash; Collab</span>
         </label>
       </div>
       <div id="admin-event-badges-status" style="margin-top:.5rem;font-size:.82rem;color:var(--text-muted);"></div>
@@ -6548,6 +6560,8 @@
               <option value="reformer-n21" data-event-date="2026-11-21">Riddim &amp; Kompa &mdash; Brooklyn (Nov 21)</option>
               <option value="halloween" data-event-date="2026-10-24">Shhh&hellip; Quiet on the Creek (Oct 24)</option>
               <option value="turkey" data-event-date="2026-11-22">Pre-Turkey Burn (Nov 22)</option>
+              <option value="winter-bk" data-event-date="2027-01-23">New Year: Same Rhythm &mdash; Brooklyn (Jan 23)</option>
+              <option value="winter-vs" data-event-date="2027-01-31">New Year: Same Rhythm &mdash; West Hempstead (Jan 31)</option>
             </optgroup>
             <!-- Filled from the database each time the admin panel opens, so a
                  private event appears here the moment it is created and nobody
@@ -11712,7 +11726,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function applyEventBadges() {
     ensureDonorSlots();
     getEventConfig(function(cfg){
-      var cards = { pilates: 'event-card-pilates', matchat: 'event-card-matchat', recharge: 'event-card-recharge', reformer: 'event-card-reformer', 'reformer-bk': 'event-card-reformer-bk', 'reformer-o10': 'event-card-reformer-o10', 'reformer-n21': 'event-card-reformer-n21', halloween: 'event-card-halloween', turkey: 'event-card-turkey' };
+      var cards = { pilates: 'event-card-pilates', matchat: 'event-card-matchat', recharge: 'event-card-recharge', reformer: 'event-card-reformer', 'reformer-bk': 'event-card-reformer-bk', 'reformer-o10': 'event-card-reformer-o10', 'reformer-n21': 'event-card-reformer-n21', halloween: 'event-card-halloween', turkey: 'event-card-turkey', 'winter-bk': 'event-card-winter-bk', 'winter-vs': 'event-card-winter-vs' };
       Object.keys(cards).forEach(function(key){
         var _ids = cards[key]; if(!Array.isArray(_ids)) _ids = [_ids];
         _ids.forEach(function(_cardId){
@@ -12715,7 +12729,13 @@ document.addEventListener('DOMContentLoaded', function() {
     'hw130':  { session:'hw130',  slabel:'1:30 PM session',  event:'halloween-creek-2026-10-24',       name:'Shhh… Quiet on the Creek — 1:30 PM' },
     'tb28_1130': { session:'tb28_1130', slabel:'11:30 AM session', event:'turkey-burn-2026-11-28',     name:'Post-Turkey Burn — 11:30 AM' },
     'tb28_1230': { session:'tb28_1230', slabel:'12:30 PM session', event:'turkey-burn-2026-11-28',     name:'Post-Turkey Burn — 12:30 PM' },
-    'tb28_130':  { session:'tb28_130',  slabel:'1:30 PM session',  event:'turkey-burn-2026-11-28',     name:'Post-Turkey Burn — 1:30 PM' }
+    'tb28_130':  { session:'tb28_130',  slabel:'1:30 PM session',  event:'turkey-burn-2026-11-28',     name:'Post-Turkey Burn — 1:30 PM' },
+    'wb23_1230': { session:'wb23_1230', slabel:'12:30 PM session', event:'winter-blues-brooklyn-2027-01-23', name:'New Year: Same Rhythm — Brooklyn — 12:30 PM' },
+    'wb23_130':  { session:'wb23_130',  slabel:'1:30 PM session',  event:'winter-blues-brooklyn-2027-01-23', name:'New Year: Same Rhythm — Brooklyn — 1:30 PM' },
+    'wb23_230':  { session:'wb23_230',  slabel:'2:30 PM session',  event:'winter-blues-brooklyn-2027-01-23', name:'New Year: Same Rhythm — Brooklyn — 2:30 PM' },
+    'wb31_1030': { session:'wb31_1030', slabel:'10:30 AM session', event:'winter-blues-valley-2027-01-31',   name:'New Year: Same Rhythm — West Hempstead — 10:30 AM' },
+    'wb31_1130': { session:'wb31_1130', slabel:'11:30 AM session', event:'winter-blues-valley-2027-01-31',   name:'New Year: Same Rhythm — West Hempstead — 11:30 AM' },
+    'wb31_1230': { session:'wb31_1230', slabel:'12:30 PM session', event:'winter-blues-valley-2027-01-31',   name:'New Year: Same Rhythm — West Hempstead — 12:30 PM' }
   };
 
   document.getElementById('admin-add-btn').addEventListener('click', function(){
@@ -12841,7 +12861,9 @@ document.addEventListener('DOMContentLoaded', function() {
           'riddim-kompa-brooklyn-2026-11-21': 'rk-bk-1121',
           'halloween-creek-2026-10-24':       'halloween',
           'turkey-burn-2026-11-22':           'turkey',
-          'turkey-burn-2026-11-28':           'turkey28'
+          'turkey-burn-2026-11-28':           'turkey28',
+          'winter-blues-brooklyn-2027-01-23': 'winter-bk',
+          'winter-blues-valley-2027-01-31':   'winter-vs'
         };
         var wk = WK[RF_ADD_MAP[event].event];
         var wurl = 'https://book.auricmovement.com/waiver/?name=' + encodeURIComponent(name)
@@ -13517,6 +13539,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var riddimContainer   = document.createElement('div'); riddimContainer.id   = 'admin-riddim-interest-container';
     var bagContainer      = document.createElement('div'); bagContainer.id      = 'admin-bag-reserve-container';
     var nx27Container     = document.createElement('div'); nx27Container.id     = 'admin-2027-interest-container';
+    var smsContainer      = document.createElement('div'); smsContainer.id      = 'admin-sms-consent-container';
     var archivedContainer = document.createElement('div'); archivedContainer.id = 'admin-archived-container';
     var corpContainer     = document.createElement('div'); corpContainer.id     = 'admin-corp-container';
     // Tag each event section with its date so the filter can sort past vs upcoming.
@@ -13612,6 +13635,7 @@ document.addEventListener('DOMContentLoaded', function() {
     body.appendChild(riddimContainer);      // Riddim & Kompa — next-date interest list
     body.appendChild(bagContainer);         // AURIC MVMT bag — reserve list
     body.appendChild(nx27Container);        // 2027 dates — interest list
+    body.appendChild(smsContainer);         // Text list — consented to hear about new dates
     pastSections.forEach(function(x){ body.appendChild(x.el); });
     body.appendChild(archivedContainer);    // Archived — didn't pay (all events), always shown
     body.appendChild(corpContainer);        // Partner With Us — no date, always shown
@@ -13726,6 +13750,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (typeof renderRiddimInterestSection === 'function') renderRiddimInterestSection(riddimContainer);
     if (typeof renderBagReserveSection === 'function') renderBagReserveSection(bagContainer);
     if (typeof render2027InterestSection === 'function') render2027InterestSection(nx27Container);
+    if (typeof renderSmsConsentSection === 'function') renderSmsConsentSection(smsContainer);
     if (typeof renderWaitlistNotify === 'function') renderWaitlistNotify();
     if (typeof renderSignedAgreements === 'function') renderSignedAgreements();
     if (typeof renderNorthwellAgreement === 'function') renderNorthwellAgreement();
@@ -14794,6 +14819,12 @@ document.addEventListener('DOMContentLoaded', function() {
         'hw1130': { label: 'Shhh… Quiet on the Creek — 11:30 AM', date: 'Saturday, October 24th', arrival: '11:25 AM', start: '11:30 AM' },
         'hw1230': { label: 'Shhh… Quiet on the Creek — 12:30 PM', date: 'Saturday, October 24th', arrival: '12:25 PM', start: '12:30 PM' },
         'hw130':  { label: 'Shhh… Quiet on the Creek — 1:30 PM',  date: 'Saturday, October 24th', arrival: '1:25 PM', start: '1:30 PM' },
+        'wb23_1230': { label: 'New Year: Same Rhythm — Brooklyn, 12:30 PM', date: 'Saturday, January 23rd', arrival: '12:25 PM', start: '12:30 PM' },
+        'wb23_130':  { label: 'New Year: Same Rhythm — Brooklyn, 1:30 PM',  date: 'Saturday, January 23rd', arrival: '1:25 PM', start: '1:30 PM' },
+        'wb23_230':  { label: 'New Year: Same Rhythm — Brooklyn, 2:30 PM',  date: 'Saturday, January 23rd', arrival: '2:25 PM', start: '2:30 PM' },
+        'wb31_1030': { label: 'New Year: Same Rhythm — West Hempstead, 10:30 AM', date: 'Sunday, January 31st', arrival: '10:25 AM', start: '10:30 AM' },
+        'wb31_1130': { label: 'New Year: Same Rhythm — West Hempstead, 11:30 AM', date: 'Sunday, January 31st', arrival: '11:25 AM', start: '11:30 AM' },
+        'wb31_1230': { label: 'New Year: Same Rhythm — West Hempstead, 12:30 PM', date: 'Sunday, January 31st', arrival: '12:25 PM', start: '12:30 PM' },
         'tb28_1130': { label: 'Post-Turkey Burn — 11:30 AM', date: 'Saturday, November 28th', arrival: '11:25 AM', start: '11:30 AM' },
         'tb28_1230': { label: 'Post-Turkey Burn — 12:30 PM', date: 'Saturday, November 28th', arrival: '12:25 PM', start: '12:30 PM' },
         'tb28_130':  { label: 'Post-Turkey Burn — 1:30 PM',  date: 'Saturday, November 28th', arrival: '1:25 PM', start: '1:30 PM' }
@@ -15146,6 +15177,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
       } else if (eventType === 'reformer' || eventType === 'reformer-bk' || eventType === 'reformer-o10'
               || eventType === 'reformer-n21' || eventType === 'turkey' || eventType === 'turkey28'
+              || eventType === 'winter-bk' || eventType === 'winter-vs'
               || eventType === 'halloween') {
         // Paid reformer-table registrants, via the password-gated roster function.
         // The three events share reformer_registrations, so filter by the event column.
@@ -15160,7 +15192,9 @@ document.addEventListener('DOMContentLoaded', function() {
           'reformer-o10':function(ev){ return ev === 'riddim-kompa-brooklyn-2026-10-10'; },
           'reformer-n21':function(ev){ return ev === 'riddim-kompa-brooklyn-2026-11-21'; },
           'turkey':      function(ev){ return ev === 'turkey-burn-2026-11-22'; },
-          'halloween':   function(ev){ return ev === 'halloween-creek-2026-10-24'; }
+          'halloween':   function(ev){ return ev === 'halloween-creek-2026-10-24'; },
+          'winter-bk':   function(ev){ return ev === 'winter-blues-brooklyn-2027-01-23'; },
+          'winter-vs':   function(ev){ return ev === 'winter-blues-valley-2027-01-31'; }
         };
         var keep = RF_EVENT_FILTER[eventType];
         try {
@@ -18694,7 +18728,13 @@ document.addEventListener('DOMContentLoaded', function() {
     { event:'halloween-creek-2026-10-24',       session:'hw130',  session_label:'1:30 PM session',  name:'Shhh… Quiet on the Creek · Sat Oct 24 · 1:30 PM' },
     { event:'turkey-burn-2026-11-22',           session:'tb1130', session_label:'11:30 AM session', name:'Pre-Turkey Burn · Sun Nov 22 · 11:30 AM' },
     { event:'turkey-burn-2026-11-22',           session:'tb1230', session_label:'12:30 PM session', name:'Pre-Turkey Burn · Sun Nov 22 · 12:30 PM' },
-    { event:'turkey-burn-2026-11-22',           session:'tb130',  session_label:'1:30 PM session',  name:'Pre-Turkey Burn · Sun Nov 22 · 1:30 PM' }
+    { event:'turkey-burn-2026-11-22',           session:'tb130',  session_label:'1:30 PM session',  name:'Pre-Turkey Burn · Sun Nov 22 · 1:30 PM' },
+    { event:'winter-blues-brooklyn-2027-01-23', session:'wb23_1230', session_label:'12:30 PM session', name:'New Year: Same Rhythm · Sat Jan 23 · 12:30 PM' },
+    { event:'winter-blues-brooklyn-2027-01-23', session:'wb23_130',  session_label:'1:30 PM session',  name:'New Year: Same Rhythm · Sat Jan 23 · 1:30 PM' },
+    { event:'winter-blues-brooklyn-2027-01-23', session:'wb23_230',  session_label:'2:30 PM session',  name:'New Year: Same Rhythm · Sat Jan 23 · 2:30 PM' },
+    { event:'winter-blues-valley-2027-01-31',   session:'wb31_1030', session_label:'10:30 AM session', name:'New Year: Same Rhythm · Sun Jan 31 · 10:30 AM' },
+    { event:'winter-blues-valley-2027-01-31',   session:'wb31_1130', session_label:'11:30 AM session', name:'New Year: Same Rhythm · Sun Jan 31 · 11:30 AM' },
+    { event:'winter-blues-valley-2027-01-31',   session:'wb31_1230', session_label:'12:30 PM session', name:'New Year: Same Rhythm · Sun Jan 31 · 12:30 PM' }
   ];
   // Track who has been sent a Founding One (per event + session), so the roster
   // shows a 🎁 badge. Stored in localStorage (this browser).
@@ -20043,6 +20083,112 @@ document.addEventListener('DOMContentLoaded', function() {
     'winter-blues-brooklyn-2027-01-23':'New Year: Same Rhythm · Brooklyn · Jan 23',
     'winter-blues-valley-2027-01-31':'New Year: Same Rhythm · West Hempstead · Jan 31',
     'turkey-burn-2026-11-28':'Post-Turkey Burn · Nov 28'
+  };
+
+  /* ── Text list — everyone who may be told about a NEW date ─────────────
+     This consent was always being recorded; it just could not be acted on.
+     It is scattered one tick at a time across every reformer date, and each
+     roster's own Text list could only count it — "7 of these 15 also ticked
+     text me about future events" — without saying WHICH 7. Its Copy button
+     hands over every number on that date, consenting or not.
+
+     So this is the other list: sms_events only, every date at once, one row
+     per person instead of one per booking. Someone who has booked four times
+     appears once, under the date they most recently agreed on.
+
+     The two permissions are not the same thing and must not be merged. A
+     phone number alone is given for day-of updates about the class they paid
+     for. Only sms_events is the express written consent that US promotional
+     texting requires, and it carries a penalty per message. So nothing
+     reaches this list without it.                                        */
+  var smsConsentRows = [];
+  function smsDigits(v){ return String(v || '').replace(/\D/g, ''); }
+  function renderSmsConsentSection(container){
+    if(!container) return;
+    var block = document.createElement('div'); block.className='admin-session-block';
+    function render(rows, err){
+      // Consent, and a number to use it on. Both, or they are not on here.
+      var yes = (rows || []).filter(function(r){ return r && r.sms_events && smsDigits(r.phone).length >= 10; });
+
+      // One row per person, not per booking. Keyed on the digits, so
+      // (917) 555-0121 and 9175550121 are the same person.
+      var byPhone = {};
+      yes.forEach(function(r){
+        var k = smsDigits(r.phone);
+        var cur = byPhone[k];
+        if(!cur){ byPhone[k] = { name:r.name||'', phone:r.phone, when:r.created_at||'', events:{} }; cur = byPhone[k]; }
+        if(String(r.created_at||'') > String(cur.when||'')){ cur.when = r.created_at||''; cur.name = r.name||cur.name; cur.phone = r.phone; }
+        if(r.event) cur.events[r.event] = 1;
+      });
+      var people = Object.keys(byPhone).map(function(k){ return byPhone[k]; });
+      people.sort(function(a,b){ return String(b.when||'').localeCompare(String(a.when||'')); });
+      smsConsentRows = people;
+
+      block.innerHTML = '<h3 style="color:var(--gold-text);">\u{1F4F1} Text list — OK to text about new dates · '
+        + people.length + (people.length === 1 ? ' person' : ' people') + '</h3>';
+      if(err){ block.innerHTML += '<div class="empty-state">Roster unavailable — run the reformer_roster SQL to view this. (Consent is still being recorded.)</div>'; return; }
+      if(!people.length){
+        block.innerHTML += '<div class="empty-state">Nobody has ticked “text me about future events” yet. '
+          + 'It is a separate, optional box on the booking form — a phone number on its own does not count.</div>';
+        return;
+      }
+      block.innerHTML += '<div style="background:#f2f7f3;border:1px solid #cfe3d5;border-radius:10px;padding:.6rem .75rem;margin:.2rem 0 .7rem;font-size:.76rem;color:#2e6b45;line-height:1.6;">'
+        + 'These are the only people who may be texted about a <em>different</em> date. '
+        + 'Everyone else gave a number for day-of updates about the class they paid for — that is not consent to market to them.<br>'
+        + '<strong>Send one at a time, never as one group thread</strong> — a group text shows everyone each other’s number.'
+        + '</div>';
+      block.innerHTML += '<button onclick="smsConsentCopy(this)" style="margin:.1rem .35rem .7rem 0;background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;border-radius:6px;padding:.4rem .85rem;font-size:.82rem;cursor:pointer;font-family:\'Jost\',sans-serif;">\u{1F4CB} Copy '
+        + people.length + ' number' + (people.length === 1 ? '' : 's') + '</button>';
+      block.innerHTML += '<button onclick="smsConsentExportCSV()" style="margin:.1rem 0 .7rem;background:#eef4fb;border:1px solid #b5d4f4;color:#185fa5;border-radius:6px;padding:.4rem .85rem;font-size:.82rem;cursor:pointer;font-family:\'Jost\',sans-serif;">⬇️ Export (CSV)</button>';
+
+      people.forEach(function(rec){
+        var item = document.createElement('div'); item.className = 'admin-sub-item';
+        var when = ''; try { when = rec.when ? new Date(rec.when).toLocaleDateString() : ''; } catch(e){}
+        var evs = Object.keys(rec.events).map(function(e){
+          return '<span class="atype" style="background:#f3ece0;color:#7a5326;">' + escapeHTML(RF_EVENT_LABELS[e] || e) + '</span>';
+        }).join(' ');
+        item.innerHTML = '<div style="flex:1;min-width:0;"><span class="aname">' + escapeHTML(rec.name || '(no name)') + '</span>'
+          + '<br><span class="aemail">\u{1F4DE} ' + escapeHTML(rec.phone) + '</span>'
+          + (evs ? '<br>' + evs : '') + '</div>'
+          + '<div style="text-align:right"><span class="au-meta">agreed ' + escapeHTML(when) + '</span></div>';
+        block.appendChild(item);
+      });
+    }
+    container.innerHTML = ''; container.appendChild(block);
+    try {
+      supabase.rpc('reformer_roster', { pass: ADMIN_PASSWORD }).then(function(res){
+        if(res && res.error){ render([], true); return; }
+        render((res && res.data) || [], false);
+      }, function(){ render([], true); });
+    } catch(e){ render([], true); }
+  }
+  window.smsConsentCopy = function(btn){
+    var nums = (smsConsentRows || []).map(function(r){ return String(r.phone).trim(); }).join(', ');
+    if(!nums){ alert('Nothing to copy.'); return; }
+    var label = btn ? btn.textContent : '';
+    function done(){ if(btn){ btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = label; }, 1600); } }
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(nums).then(done, function(){ prompt('Copy these:', nums); });
+        return;
+      }
+    } catch(e){}
+    prompt('Copy these:', nums);   // a fallback beats a button that does nothing
+  };
+  window.smsConsentExportCSV = function(){
+    var rows = smsConsentRows || [];
+    if(!rows.length){ alert('Nobody to export yet.'); return; }
+    var csv = 'Name,Phone,Agreed on,Events\n';
+    rows.forEach(function(r){
+      var when = ''; try { when = r.when ? new Date(r.when).toLocaleDateString() : ''; } catch(e){}
+      var evs = Object.keys(r.events).map(function(e){ return RF_EVENT_LABELS[e] || e; }).join(' | ');
+      csv += [csvEscape(r.name), csvEscape(r.phone), csvEscape(when), csvEscape(evs)].join(',') + '\n';
+    });
+    var blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'auric-text-consent.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
   };
   // Credits found for archived people, keyed by lowercased email. Giving
   // someone a credit marks them unpaid (that's how the seat is freed), so
@@ -23511,6 +23657,8 @@ document.addEventListener('DOMContentLoaded', function() {
     'riddim-kompa-brooklyn-2026-11-21':{ name:'Riddim & Kompa on the Reformer — Brooklyn',       date:'Saturday, November 21', loc:'Maison Luxe Pilates & Wellness, Brooklyn NY' },
     'halloween-creek-2026-10-24':      { name:'Shhh… Quiet on the Creek — Halloween Reformer',   date:'Saturday, October 24',  loc:'Valley Studio, West Hempstead NY' },
     'turkey-burn-2026-11-22':          { name:'Riddim × Kompa Pre-Turkey Burn',                  date:'Sunday, November 22',   loc:'Valley Studio, West Hempstead NY' },
+    'winter-blues-brooklyn-2027-01-23': { name:'New Year: Same Rhythm', date:'Saturday, January 23', loc:'Maison Luxe Pilates & Wellness, Brooklyn NY' },
+    'winter-blues-valley-2027-01-31':   { name:'New Year: Same Rhythm', date:'Sunday, January 31',   loc:'Valley Studio, West Hempstead NY' },
     'turkey-burn-2026-11-28':          { name:'Post-Turkey Burn on the Reformer',                date:'Saturday, November 28', loc:'Valley Studio, West Hempstead NY' }
   };
   var WL_SERVICE = 'service_ieahnue';
@@ -23587,6 +23735,8 @@ document.addEventListener('DOMContentLoaded', function() {
     'riddim-kompa-brooklyn-2026-09-26':{ name:'Riddim & Kompa on the Reformer — Brooklyn', date:'Saturday, September 26', loc:'Maison Luxe Pilates & Wellness · 958 Lafayette Ave, Brooklyn, NY 11221', amount:'$45.00', book:'https://book.auricmovement.com/?book=reformer-bk' },
     'halloween-creek-2026-10-24':      { name:'Shhh… Quiet on the Creek — Halloween Reformer', date:'Saturday, October 24', loc:'Valley Studio, West Hempstead NY', amount:'$45.00', book:'https://book.auricmovement.com/?book=halloween' },
     'turkey-burn-2026-11-22':          { name:'Riddim × Kompa Pre-Turkey Burn', date:'Sunday, November 22', loc:'Valley Studio, West Hempstead NY', amount:'$45.00', book:'https://book.auricmovement.com/?book=turkey' },
+    'winter-blues-brooklyn-2027-01-23': { name:'New Year: Same Rhythm', date:'Saturday, January 23', loc:'Maison Luxe Pilates & Wellness, Brooklyn NY', amount:'$45.00', book:'https://book.auricmovement.com/?book=winterbk' },
+    'winter-blues-valley-2027-01-31':   { name:'New Year: Same Rhythm', date:'Sunday, January 31',   loc:'Valley Studio, West Hempstead NY',          amount:'$45.00', book:'https://book.auricmovement.com/?book=wintervs' },
     'turkey-burn-2026-11-28':          { name:'Post-Turkey Burn on the Reformer', date:'Saturday, November 28', loc:'Valley Studio, West Hempstead NY', amount:'$45.00', book:'https://book.auricmovement.com/?book=turkey28' },
     'riddim-kompa-brooklyn-2026-10-10':{ name:'Riddim × Kompa on the Reformer — Brooklyn', date:'Saturday, October 10', loc:'Maison Luxe Pilates & Wellness · 958 Lafayette Ave, Brooklyn, NY 11221', amount:'$45.00', book:'https://book.auricmovement.com/?book=reformer-o10' },
     'riddim-kompa-brooklyn-2026-11-21':{ name:'Riddim × Kompa on the Reformer — Brooklyn', date:'Saturday, November 21', loc:'Maison Luxe Pilates & Wellness · 958 Lafayette Ave, Brooklyn, NY 11221', amount:'$45.00', book:'https://book.auricmovement.com/?book=reformer-n21' }
