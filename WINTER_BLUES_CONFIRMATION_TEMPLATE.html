@@ -1,0 +1,202 @@
+<!--
+  ════════════════════════════════════════════════════════════
+   Winter Blues: A Reformer Reset — PAYMENT CONFIRMATION
+   ONE template for both dates. Everything that differs between
+   Brooklyn and West Hempstead comes in as a variable, so nothing in
+   the fixed copy may name a venue, a day or a time.
+
+   VARIABLES
+     {{from_name}}            guest's name
+     {{to_email}}             their email (send-to)
+     {{event_date}}           "Saturday, January 23rd" / "Sunday, January 31st"
+     {{class_time}}           "12:30 PM"
+     {{arrival_time}}         "12:25 PM"
+     {{venue_name}}           "Maison Luxe Pilates & Wellness" / "Valley Studio"
+     {{venue_address}}        street, city, zip — one line
+     {{venue_note}}           the one thing that venue needs said. Valley:
+                              inside Cherry Valley Sports, walk past the
+                              restroom. Brooklyn: leave shoes outside.
+     {{map_url}}              Google Maps link for that venue
+     {{calendar_url}}         /calendar/add/?e=… for THAT session
+     {{receipt_amount}}       "$45.00"
+     {{receipt_code}}         "WB-1234"
+     {{receipt_signed_as}}    what they typed as a signature
+     {{receipt_signed_at}}    when they signed
+     {{refund_policy_ack_at}} when they ticked the policy
+     {{refund_policy_text}}   the policy wording they agreed to
+
+   SETTINGS TAB
+     Subject:   You're in — Winter Blues: A Reformer Reset ❄️ Auric Movement
+                (fixed text. Do NOT put a variable in the Subject —
+                 EmailJS's Test It button leaves Subject variables blank.)
+     From Name: Auric Movement
+     To Email:  {{to_email}}
+
+   NOTE: no photo walk-through in here on purpose. Valley Studio has one
+   and Maison Luxe does not, and a walk-through of the wrong front door
+   is worse than none — the confirmation screen on the site shows it for
+   the date that has it.
+  ════════════════════════════════════════════════════════════
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You&rsquo;re in &mdash; Winter Blues: A Reformer Reset</title>
+</head>
+<body style="margin:0;padding:0;background-color:#e8eef5;font-family:Georgia,'Times New Roman',serif;color:#2a231d;">
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#e8eef5;padding:32px 16px;">
+  <tr>
+    <td align="center">
+
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="background-color:#fbf6ec;border-radius:14px;overflow:hidden;box-shadow:0 6px 30px rgba(31,78,121,0.18);max-width:600px;width:100%;">
+
+        <tr><td style="padding:0;font-size:0;line-height:0;height:8px;background-color:#1f4e79;">&nbsp;</td></tr>
+
+        <!-- Header -->
+        <tr>
+          <td align="center" style="background-color:#dce9f5;padding:34px 30px 28px;border-bottom:1px solid #c3d8ea;">
+            <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;color:#1f4e79;letter-spacing:2px;text-transform:uppercase;font-weight:bold;">Auric Movement</div>
+            <div style="font-size:32px;line-height:1;margin-top:14px;">&#10052;&#65039;</div>
+            <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:31px;line-height:1.08;color:#1f4e79;font-weight:bold;letter-spacing:.5px;margin-top:10px;">Winter Blues</div>
+            <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.2;color:#2a231d;font-weight:bold;letter-spacing:3px;margin-top:8px;text-transform:uppercase;">A Reformer Reset</div>
+            <div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:17px;color:#1f4e79;margin-top:12px;">Beat the blues, embrace the burn.</div>
+          </td>
+        </tr>
+
+        <!-- You're in -->
+        <tr>
+          <td style="padding:34px 42px 6px;">
+            <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;color:#1f4e79;margin:0 0 16px 0;">You&rsquo;re in, {{from_name}}. &#10052;&#65039;</p>
+            <p style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:#3a2f26;margin:0;">
+              Your payment went through and your spot is secured. Here is everything you need.
+            </p>
+          </td>
+        </tr>
+
+        <!-- The details -->
+        <tr>
+          <td style="padding:20px 42px 6px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#eef4fa;border:1px solid #c3d8ea;border-radius:10px;">
+              <tr>
+                <td style="padding:20px 24px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="padding:5px 0;font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#3a2f26;" width="34%"><strong style="color:#1f4e79;">When</strong></td>
+                      <td style="padding:5px 0;font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#2a231d;">{{event_date}}<br><strong>{{class_time}}</strong></td>
+                    </tr>
+                    <tr>
+                      <td style="padding:5px 0;font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#3a2f26;"><strong style="color:#1f4e79;">Arrive by</strong></td>
+                      <td style="padding:5px 0;font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#2a231d;">{{arrival_time}} &mdash; class starts promptly</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:5px 0;font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#3a2f26;vertical-align:top;"><strong style="color:#1f4e79;">Where</strong></td>
+                      <td style="padding:5px 0;font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#2a231d;">{{venue_name}}<br>{{venue_address}}<br>
+                        <a href="{{map_url}}" style="color:#1f4e79;font-weight:bold;text-decoration:underline;">Open in Google Maps &rarr;</a></td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Add to calendar -->
+        <tr>
+          <td style="padding:20px 42px 6px;" align="center">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+              <tr>
+                <td style="background-color:#1f4e79;border-radius:8px;">
+                  <a href="{{calendar_url}}" style="display:block;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;padding:14px 32px;">&#128197; Add to your calendar</a>
+                </td>
+              </tr>
+            </table>
+            <p style="font-family:Georgia,serif;font-size:12px;line-height:1.6;color:#7a6a55;margin:11px 0 0 0;">Google, Apple, Outlook or .ics &mdash; take your pick on the next screen.</p>
+          </td>
+        </tr>
+
+        <!-- What to bring -->
+        <tr>
+          <td style="padding:24px 42px 6px;">
+            <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;color:#1f4e79;letter-spacing:3px;text-transform:uppercase;font-weight:bold;margin-bottom:10px;">Before you come</div>
+            <p style="font-family:Georgia,serif;font-size:15px;line-height:1.75;color:#3a2f26;margin:0 0 10px 0;">
+              <strong style="color:#2a231d;">Grip socks are required.</strong> You will not be able to get on the reformer without them, so bring a pair.
+            </p>
+            <p style="font-family:Georgia,serif;font-size:15px;line-height:1.75;color:#3a2f26;margin:0 0 10px 0;">
+              Everything else is provided. Wear something comfortable to move in.
+            </p>
+            <p style="font-family:Georgia,serif;font-size:15px;line-height:1.75;color:#3a2f26;margin:0;">{{venue_note}}</p>
+          </td>
+        </tr>
+
+        <!-- Gift -->
+        <tr>
+          <td style="padding:22px 42px 6px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#eef4fa;border:1px solid #c3d8ea;border-radius:10px;">
+              <tr>
+                <td style="padding:18px 24px;" align="center">
+                  <div style="font-size:20px;line-height:1;">&#127873;</div>
+                  <p style="font-family:Georgia,serif;font-size:15px;line-height:1.7;color:#3a2f26;margin:8px 0 0 0;">
+                    Every paid attendee leaves with a <strong style="color:#2a231d;">complimentary gift</strong> from us.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Receipt -->
+        <tr>
+          <td style="padding:24px 42px 6px;">
+            <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;color:#7a6a55;letter-spacing:3px;text-transform:uppercase;font-weight:bold;margin-bottom:10px;">Your receipt</div>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e4d6c0;border-radius:10px;background-color:#fdfbf7;">
+              <tr>
+                <td style="padding:16px 20px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr><td style="padding:3px 0;font-family:Georgia,serif;font-size:13px;color:#7a6a55;" width="42%">Amount paid</td><td style="padding:3px 0;font-family:Georgia,serif;font-size:13px;color:#2a231d;"><strong>{{receipt_amount}}</strong></td></tr>
+                    <tr><td style="padding:3px 0;font-family:Georgia,serif;font-size:13px;color:#7a6a55;">Reference</td><td style="padding:3px 0;font-family:Georgia,serif;font-size:13px;color:#2a231d;">{{receipt_code}}</td></tr>
+                    <tr><td style="padding:3px 0;font-family:Georgia,serif;font-size:13px;color:#7a6a55;">Waiver signed as</td><td style="padding:3px 0;font-family:Georgia,serif;font-size:13px;color:#2a231d;">{{receipt_signed_as}}</td></tr>
+                    <tr><td style="padding:3px 0;font-family:Georgia,serif;font-size:13px;color:#7a6a55;">Signed at</td><td style="padding:3px 0;font-family:Georgia,serif;font-size:13px;color:#2a231d;">{{receipt_signed_at}}</td></tr>
+                    <tr><td style="padding:3px 0;font-family:Georgia,serif;font-size:13px;color:#7a6a55;">Policy agreed at</td><td style="padding:3px 0;font-family:Georgia,serif;font-size:13px;color:#2a231d;">{{refund_policy_ack_at}}</td></tr>
+                  </table>
+                  <p style="font-family:Georgia,serif;font-size:12px;line-height:1.65;color:#7a6a55;margin:12px 0 0 0;border-top:1px solid #e4d6c0;padding-top:10px;">{{refund_policy_text}}</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Closing -->
+        <tr>
+          <td style="padding:24px 42px 30px;" align="center">
+            <p style="font-family:Georgia,serif;font-size:15px;color:#3a2f26;line-height:1.75;margin:0 0 10px 0;">
+              Questions, or need to pass your spot to a friend? Just reply to this email.
+            </p>
+            <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;color:#1f4e79;margin:0;">See you on the reformer &mdash; Niara</p>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background-color:#17293a;padding:26px 34px;" align="center">
+            <div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;color:#a9c7e0;margin-bottom:10px;">Move. Burn. Feel Good. &#10052;&#65039;</div>
+            <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:#ffffff;letter-spacing:2px;text-transform:uppercase;font-weight:bold;margin-bottom:8px;">Auric Movement</div>
+            <div style="font-family:Georgia,serif;font-size:12px;color:#c6d6e4;line-height:1.8;">
+              Pilates events in NYC, hosted with intention.<br>
+              <a href="mailto:auricmovement@outlook.com" style="color:#a9c7e0;text-decoration:none;">auricmovement@outlook.com</a> &middot; <a href="https://book.auricmovement.com" style="color:#a9c7e0;text-decoration:none;">book.auricmovement.com</a>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.18);margin-top:18px;padding-top:14px;">
+              <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;color:#c6d6e4;letter-spacing:2px;text-transform:uppercase;">Align &middot; Unwind &middot; Recharge &middot; Intend &middot; Connect</div>
+            </div>
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+</body>
+</html>
