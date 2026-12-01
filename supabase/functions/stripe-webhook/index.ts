@@ -117,8 +117,8 @@ const SESSION_META: Record<string, { time: string; arrival: string; cal: string 
 const EVENT_NAME: Record<string, string> = {
   "turkey-burn-2026-11-22": "Pre-Turkey Burn",
   "turkey-burn-2026-11-28": "Post-Turkey Burn",
-  "winter-blues-brooklyn-2027-01-23": "Winter Blues",
-  "winter-blues-valley-2027-01-31": "Winter Blues",
+  "winter-blues-brooklyn-2027-01-23": "New Year: Same Rhythm",
+  "winter-blues-valley-2027-01-31": "New Year: Same Rhythm",
 };
 const EVENT_DATE: Record<string, string> = {
   "riddim-kompa-reformer-2026-09-13": "Sunday, September 13th",
