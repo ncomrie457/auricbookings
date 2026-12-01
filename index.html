@@ -7387,15 +7387,11 @@ Can't wait to move and connect with you!</textarea>
   // hidden from the homepage, the events grid and its own booking overlay, and
   // is visible only with ?preview=1. Pre-Turkey Burn came off this list when it
   // moved to Sun Nov 22; add an event id back here to pull it from the site.
-  // Built but not announced. Both Winter Blues dates are fully wired —
-  // cards, overlays, rosters, calendar — and invisible until these come out:
-  // hidden from the events grid, from Next Up and from every filter, and the
-  // overlays refuse to open. ?preview=1 shows them to you and nobody else.
-  // Take an entry out when its Stripe links are in and the date is public.
-  window.AURIC_DRAFT_EVENTS = {
-    'winter-blues-brooklyn-2027-01-23': true,
-    'winter-blues-valley-2027-01-31':   true
-  };
+  // Empty = nothing is being held back. Both Winter Blues dates came off this
+  // list on Dec 1 and are now public: on the grid, in Next Up, in every filter,
+  // and their overlays open and take bookings.
+  // To hold a NEW event back, add its event id here with a value of true.
+  window.AURIC_DRAFT_EVENTS = {};
   window.auricIsDraft = function(ev){
     return !!(window.AURIC_DRAFT_EVENTS && window.AURIC_DRAFT_EVENTS[ev]);
   };
