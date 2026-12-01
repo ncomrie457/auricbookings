@@ -9279,17 +9279,18 @@ document.addEventListener('DOMContentLoaded', function(){
   if(!card || !ov) return;
 
   var WVS_EVENT = 'winter-blues-valley-2027-01-31';
-  // ⚠ NO STRIPE LINKS YET. Niara is sending them. The clone this block came
-  // from carried the Pre-Turkey Burn links, which would have charged a Winter
-  // Blues booker against the wrong product and left the webhook trying to
-  // match a turkey registration — so they are blanked rather than left to
-  // look plausible. The pay step refuses to open an empty link and says why,
-  // and the draft flag keeps the card off the page regardless. Paste the
-  // three links in, then clear the draft flag.
+  // Jan 31's own three products. The block was cloned from Nov 22 and arrived
+  // carrying the Pre-Turkey Burn links, which would have charged a Winter
+  // Blues booker against the wrong product and left the webhook hunting for a
+  // turkey registration — blanked first, then filled from what Niara sent.
+  //
+  // An empty string here is not a bug: the pay step reads it, says "Payment
+  // link coming soon" and refuses the click, so a date can sell the times it
+  // has while one waits for its product.
   var WVS_LINKS = {
-    'wb31_1030': '',
-    'wb31_1130': '',
-    'wb31_1230': ''
+    'wb31_1030': 'https://buy.stripe.com/fZu14m49402ddsEbEK9sk0y',
+    'wb31_1130': 'https://buy.stripe.com/aFafZg9to2al74gdMS9sk0z',
+    'wb31_1230': 'https://buy.stripe.com/9B64gybBw9CN4W81069sk0A'
   };
   var WVS_CAP = 6;
 
