@@ -17910,6 +17910,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                                 // automatically when someone books.
   var RF_HW_TMPL_PROMO    = 'template_cnxgnd5';  // AURICFAM $10-off win-back for past attendees (HALLOWEEN_AURICFAM_PROMO_TEMPLATE.html) — sent via Resend
   var RF_TB_TMPL_CONFIRM  = 'template_96eon3x';   // Turkey Burn! payment confirmation (TURKEY_BURN_CONFIRMATION_TEMPLATE.html) — sent via Resend
+  var RF_WB_TMPL_CONFIRM  = 'template_zlyv5e4';   // Winter Blues payment confirmation (WINTER_BLUES_CONFIRMATION_TEMPLATE.html) — ONE template for both dates — sent via Resend
   var RF_TB_TMPL_THANKYOU = 'template_cnl8smi';  // Turkey Burn! post-event thank-you (TURKEY_BURN_THANKYOU_TEMPLATE.html) — sent via Resend
   // The SECOND email, sent after the thank-you: "your photos are up", with
   // the link to /turkey-photos/ and the Auric Club.
@@ -21075,6 +21076,54 @@ document.addEventListener('DOMContentLoaded', function() {
     }).then(function(){ alert('✅ Confirmation sent to '+rec.email); }, function(){ alert('⚠️ Could not send. Check EmailJS dashboard.'); });
     window.rfMarkConfirmed(id);
   };
+  // ── Winter Blues confirmations (Jan 23 Brooklyn, Jan 31 West Hempstead) ──
+  // One template, one sender, two dates. Everything that differs between the
+  // venues is looked up here and passed in, because the template deliberately
+  // names no venue of its own — that is what stopped the cloned overlay from
+  // sending Brooklyn guests to Cherry Valley Ave.
+  var WB_VENUE = {
+    'winter-blues-brooklyn-2027-01-23': {
+      name:'Maison Luxe Pilates & Wellness',
+      addr:'958 Lafayette Ave, Brooklyn, NY 11221',
+      map:'https://maps.google.com/?q=958+Lafayette+Ave+Brooklyn+NY+11221' },
+    'winter-blues-valley-2027-01-31': {
+      name:'Valley Studio',
+      addr:'45 Cherry Valley Ave, West Hempstead, NY 11552',
+      map:'https://maps.google.com/?q=45+Cherry+Valley+Ave+West+Hempstead+NY+11552' }
+  };
+  function rfWinterConfirm(id, expectEvent){
+    var rec = rfRosterById[id]; if(!rec){ return; }
+    if(!rec.email){ alert('No email on file for this registration.'); return; }
+    if(typeof emailjs==='undefined'){ alert('EmailJS not loaded.'); return; }
+    if(RF_WB_TMPL_CONFIRM.indexOf('REPLACE')!==-1){ alert('Set RF_WB_TMPL_CONFIRM to your real EmailJS template id first (create it from WINTER_BLUES_CONFIRMATION_TEMPLATE.html).'); return; }
+    // Refuse rather than fall back. An unrecognised session means the row is
+    // wrong, and a confidently-worded time we guessed is worse than nothing.
+    var sess = RF_ADMIN_SESS[rec.session];
+    var ven  = WB_VENUE[rec.event];
+    if(!sess || !ven || rec.event !== expectEvent){
+      alert('That row does not look like a Winter Blues booking for this date (session "' + (rec.session||'') + '", event "' + (rec.event||'') + '"). Nothing sent.');
+      return;
+    }
+    if(!confirm('Send the Winter Blues confirmation to ' + rec.name + ' (' + rec.email + ') and mark them paid?')) return;
+    var when=''; try { when = rec.created_at ? new Date(rec.created_at).toLocaleString() : ''; } catch(e){}
+    emailjs.send(EMAILJS_SERVICE_RESEND, RF_WB_TMPL_CONFIRM, {
+      from_name: rec.name, to_email: rec.email,
+      event_date: RF_TURKEY_DATE[rec.event] || '',
+      class_time: sess.time, arrival_time: sess.arrival,
+      venue_name: ven.name, venue_address: ven.addr, map_url: ven.map,
+      calendar_url: sess.cal,
+      receipt_amount: '$45.00',
+      receipt_code: 'WB-' + rec.id,
+      receipt_signed_as: rec.signature || rec.name,
+      receipt_signed_at: when,
+      refund_policy_ack_at: when,
+      refund_policy_text: rec.refund_policy_text || window.__RF_REFUND_TEXT_LEGACY || 'All sales are final — no refunds or credits for cancellations, missed sessions, or no-shows.'
+    }).then(function(){ alert('\u2705 Confirmation sent to '+rec.email); }, function(){ alert('\u26a0\ufe0f Could not send. Check EmailJS dashboard.'); });
+    window.rfMarkConfirmed(id);
+  }
+  window.rfWbkAdminConfirm = function(id){ rfWinterConfirm(id, 'winter-blues-brooklyn-2027-01-23'); };
+  window.rfWvsAdminConfirm = function(id){ rfWinterConfirm(id, 'winter-blues-valley-2027-01-31'); };
+
   // Post-Turkey Burn (Nov 28) confirmation — same template as Nov 22, because
   // the date is a variable in it now. Unlike rfTbAdminConfirm this REFUSES on an
   // unknown session instead of falling back to the 12:30 one: Nov 28 has a
