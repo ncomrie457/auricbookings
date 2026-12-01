@@ -1852,6 +1852,16 @@
     /* Halloween flyer is dark — letterbox in near-black so it blends. */
     #event-card-halloween .bq-event-photo { background:#140f0b; }
     #event-card-halloween .bq-event-photo img { object-fit: contain; }
+    /* Winter Blues. The frame is 2/3 (0.67); these two flyers are 0.83 and
+       0.80, so `cover` scaled them to the frame's height and sliced the sides
+       off — "+ complimentary gift" and the reformer went over the edge.
+       `contain` fits the whole flyer and letterboxes top and bottom instead,
+       in the same pale blue the Winter Blues emails use. ANY new flyer that
+       is not exactly 2:3 needs its card listed here too. */
+    #event-card-winter-bk .bq-event-photo,
+    #event-card-winter-vs .bq-event-photo { background:#e8eef5; }
+    #event-card-winter-bk .bq-event-photo img,
+    #event-card-winter-vs .bq-event-photo img { object-fit: contain; }
 
     /* City tag under an event title (distinguishes same-named events by location). */
     .bq-event-loc { font-family:'Jost',sans-serif; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-text); font-weight:600; margin:.3rem 0 0; display:flex; align-items:center; gap:.35rem; }
@@ -3336,7 +3346,6 @@
         <div class="bq-event-loc">Brooklyn, NY</div>
         <div class="bq-event-sub">Sat &#183; 12:30, 1:30 &amp; 2:30 PM &#183; $45 &#183; Maison Luxe Pilates &amp; Wellness, Brooklyn</div>
         <div class="bq-event-sub" style="color:var(--gold-text);font-weight:600;">&#127925; Riddim &#215; Kompa vibes, start to finish</div>
-        <div class="bq-event-raffle">&#127873; Complimentary gift for every attendee</div>
         <span class="bq-event-link">Reserve <span aria-hidden="true">&#8594;</span></span>
       </button>
 
@@ -3351,7 +3360,6 @@
         <div class="bq-event-loc">West Hempstead, NY</div>
         <div class="bq-event-sub">Sun &#183; 10:30, 11:30 AM &amp; 12:30 PM &#183; $45 &#183; Valley Studio, West Hempstead NY</div>
         <div class="bq-event-sub" style="color:var(--gold-text);font-weight:600;">&#127925; Riddim &#215; Kompa vibes, start to finish</div>
-        <div class="bq-event-raffle">&#127873; Complimentary gift for every attendee</div>
         <span class="bq-event-link">Reserve <span aria-hidden="true">&#8594;</span></span>
       </button>
 
