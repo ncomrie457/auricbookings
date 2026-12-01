@@ -3619,7 +3619,7 @@
     'event-card-reformer-n21':{ cap:5, sessions:['n12','n1','n2','n3'] },
     'event-card-halloween':   { cap:6, sessions:['hw1130','hw1230','hw130'] },
     'event-card-turkey':      { cap:6, sessions:['tb1130','tb1230','tb130'] },
-    'event-card-winter-bk':   { cap:6, sessions:['wb23_1230','wb23_130','wb23_230'] },
+    'event-card-winter-bk':   { cap:5, sessions:['wb23_1230','wb23_130','wb23_230'] },
     'event-card-winter-vs':   { cap:6, sessions:['wb31_1030','wb31_1130','wb31_1230'] }
   };
   // null means "no opinion" — the caller keeps whatever it already shows.
@@ -8969,7 +8969,10 @@ document.addEventListener('DOMContentLoaded', function(){
     'wb23_130':  'https://buy.stripe.com/28EfZgaxs6qB88k1069sk0w',
     'wb23_230':  'https://buy.stripe.com/7sY4gybBw3ep4W8dMS9sk0x'
   };
-  var WBK_CAP = 6;
+  // Maison Luxe is 5 to a session, not 6 — the Valley rooms take 6. Three
+  // places have to agree or the page and the roster disagree about sold out:
+  // this, the card's cap in the spot-count map, and CAP on the Jan 23 roster.
+  var WBK_CAP = 5;
 
   var _sb=null;
   function sb(){
@@ -19773,7 +19776,7 @@ document.addEventListener('DOMContentLoaded', function() {
       rows.forEach(function(r){ rfRosterById[r.id] = r; });
       var display = rows.filter(function(r){ return r.event === 'winter-blues-brooklyn-2027-01-23'; });
       display = display.filter(function(r){ return r.type!=='waitlist' && !r.archived; }); // waitlisters + archived (didn't pay) shown separately, never counted as registered
-      var CAP = 6, pd = { 'wb23_1230':0,'wb23_130':0,'wb23_230':0 };
+      var CAP = 5, pd = { 'wb23_1230':0,'wb23_130':0,'wb23_230':0 }; // Maison Luxe: 5, not 6
       display.forEach(function(r){ if(r.is_paid && pd[r.session]!==undefined) pd[r.session]++; });
       var paid = display.filter(function(r){ return r.is_paid; }).length;
       var att = display.filter(function(r){ return r.attendance==='attended'; }).length;
