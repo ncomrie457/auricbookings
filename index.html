@@ -3323,6 +3323,38 @@
         <span class="bq-event-link">Reserve <span aria-hidden="true">&#8594;</span></span>
       </button>
 
+      <!-- Winter Blues: A Reformer Reset — Sat Jan 23, Maison Luxe, Brooklyn.
+           data-draft-event keeps it off the page until the Stripe links are in
+           and Niara says go; ?preview=1 is the only way to see it before then. -->
+      <button type="button" id="event-card-winter-bk" class="bq-event scroll-reveal" data-event-id="winter-blues-brooklyn-2027-01-23" data-draft-event="winter-blues-brooklyn-2027-01-23" data-event-date="2027-01-23" data-event-name="Winter Blues &#8212; Brooklyn" data-location="brooklyn" data-riddim="true">
+        <div data-donor-badge-wrap="1" class="bq-donor-slot"></div>
+        <div class="bq-event-photo">
+          <img src="winter-blues-brooklyn-flyer.jpg?v=1" alt="Winter Blues: A Reformer Reset &#8212; hosted by Auric Movement at Maison Luxe Pilates &amp; Wellness, Brooklyn. Saturday, January 23 &#183; 12:30, 1:30 &amp; 2:30 PM &#183; $45 per person &#183; all levels welcome &#183; complimentary gift. Beat the blues, embrace the burn." loading="lazy" decoding="async">
+        </div>
+        <div class="bq-event-date">01.23.27 &#183; Winter Blues</div>
+        <div class="bq-event-name">Winter Blues <em>A Reformer Reset</em></div>
+        <div class="bq-event-loc">Brooklyn, NY</div>
+        <div class="bq-event-sub">Sat &#183; 12:30, 1:30 &amp; 2:30 PM &#183; $45 &#183; Maison Luxe Pilates &amp; Wellness, Brooklyn</div>
+        <div class="bq-event-sub" style="color:var(--gold-text);font-weight:600;">&#127925; Riddim &#215; Kompa vibes, start to finish</div>
+        <div class="bq-event-raffle">&#127873; Complimentary gift for every attendee</div>
+        <span class="bq-event-link">Reserve <span aria-hidden="true">&#8594;</span></span>
+      </button>
+
+      <!-- Winter Blues: A Reformer Reset — Sun Jan 31, Valley Studio. Draft, as above. -->
+      <button type="button" id="event-card-winter-vs" class="bq-event scroll-reveal" data-event-id="winter-blues-valley-2027-01-31" data-draft-event="winter-blues-valley-2027-01-31" data-event-date="2027-01-31" data-event-name="Winter Blues &#8212; West Hempstead" data-location="long-island" data-riddim="true">
+        <div data-donor-badge-wrap="1" class="bq-donor-slot"></div>
+        <div class="bq-event-photo">
+          <img src="winter-blues-valley-flyer.jpg?v=1" alt="Winter Blues: A Reformer Reset &#8212; hosted by Auric Movement at Valley Studio, Cherry Valley Sports Complex, West Hempstead NY. Sunday, January 31 &#183; 10:30, 11:30 AM &amp; 12:30 PM &#183; $45 per person &#183; all levels welcome &#183; complimentary gift. Beat the blues, embrace the burn." loading="lazy" decoding="async">
+        </div>
+        <div class="bq-event-date">01.31.27 &#183; Winter Blues</div>
+        <div class="bq-event-name">Winter Blues <em>A Reformer Reset</em></div>
+        <div class="bq-event-loc">West Hempstead, NY</div>
+        <div class="bq-event-sub">Sun &#183; 10:30, 11:30 AM &amp; 12:30 PM &#183; $45 &#183; Valley Studio, West Hempstead NY</div>
+        <div class="bq-event-sub" style="color:var(--gold-text);font-weight:600;">&#127925; Riddim &#215; Kompa vibes, start to finish</div>
+        <div class="bq-event-raffle">&#127873; Complimentary gift for every attendee</div>
+        <span class="bq-event-link">Reserve <span aria-hidden="true">&#8594;</span></span>
+      </button>
+
       <!-- Halloween — Shhh… Quiet on the Creek — Oct 24, Valley Studio. Opens the Halloween booking overlay. -->
       <button type="button" id="event-card-halloween" class="bq-event scroll-reveal" data-event-id="halloween-creek-2026-10-24" data-event-date="2026-10-24" data-event-name="Halloween Reformer Pilates" data-location="long-island">
         <div data-donor-badge-wrap="1" class="bq-donor-slot"></div>
@@ -3586,7 +3618,9 @@
     'event-card-reformer-o10':{ cap:5, sessions:['o12','o1','o2','o3'] },
     'event-card-reformer-n21':{ cap:5, sessions:['n12','n1','n2','n3'] },
     'event-card-halloween':   { cap:6, sessions:['hw1130','hw1230','hw130'] },
-    'event-card-turkey':      { cap:6, sessions:['tb1130','tb1230','tb130'] }
+    'event-card-turkey':      { cap:6, sessions:['tb1130','tb1230','tb130'] },
+    'event-card-winter-bk':   { cap:6, sessions:['wb23_1230','wb23_130','wb23_230'] },
+    'event-card-winter-vs':   { cap:6, sessions:['wb31_1030','wb31_1130','wb31_1230'] }
   };
   // null means "no opinion" — the caller keeps whatever it already shows.
   window.auricStatusFor = function(cardId, paid){
@@ -7346,7 +7380,15 @@ Can't wait to move and connect with you!</textarea>
   // hidden from the homepage, the events grid and its own booking overlay, and
   // is visible only with ?preview=1. Pre-Turkey Burn came off this list when it
   // moved to Sun Nov 22; add an event id back here to pull it from the site.
-  window.AURIC_DRAFT_EVENTS = {};
+  // Built but not announced. Both Winter Blues dates are fully wired —
+  // cards, overlays, rosters, calendar — and invisible until these come out:
+  // hidden from the events grid, from Next Up and from every filter, and the
+  // overlays refuse to open. ?preview=1 shows them to you and nobody else.
+  // Take an entry out when its Stripe links are in and the date is public.
+  window.AURIC_DRAFT_EVENTS = {
+    'winter-blues-brooklyn-2027-01-23': true,
+    'winter-blues-valley-2027-01-31':   true
+  };
   window.auricIsDraft = function(ev){
     return !!(window.AURIC_DRAFT_EVENTS && window.AURIC_DRAFT_EVENTS[ev]);
   };
@@ -8806,6 +8848,628 @@ session:chosen, session_label:chosenLabel,
     try { var arr=JSON.parse(localStorage.getItem('auric_turkey_burn')||'[]'); if(arr.length){ arr[arr.length-1].is_paid=true; localStorage.setItem('auric_turkey_burn', JSON.stringify(arr)); } } catch(e){}
   }
   try { var _tp=new URLSearchParams(location.search); if(_tp.get('paid')==='turkey'){ var _ts=_tp.get('s'); if(!TB_CONF[_ts]) _ts='tb1230'; setTimeout(function(){ tbShowConfirmed(_ts); }, 300); } } catch(e){}
+});
+</script>
+
+<!-- ══ Winter Blues booking overlay (Sat Jan 23, Maison Luxe, Brooklyn) ══ -->
+<div id="winterbk-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+  <div class="rf-modal">
+    <button type="button" class="rf-x" id="winterbk-close" aria-label="Close">&times;</button>
+    <div class="rf-eyebrow">Auric Movement</div>
+    <h2 class="rf-title">Winter Blues: A Reformer Reset</h2>
+    <p class="rf-meta"><span id="wbk-head-date">Saturday, January 23</span> &middot; Maison Luxe Pilates &amp; Wellness, Brooklyn NY</p>
+    <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session &middot; limited spots</p>
+    <p class="rf-goodie">Beat the blues, embrace the burn &mdash; Riddim &#215; Kompa vibes &#127471;&#127474;&#127469;&#127481;</p>
+    <div class="rf-desc" data-rf-desc="winter-blues-brooklyn-2027-01-23"></div>
+    <div class="rf-raffle">
+      <span class="rf-raffle-tag">&#127873; Complimentary gift</span>
+      <strong>Every paid attendee leaves with a gift from us.</strong>
+      <span class="rf-raffle-fine">No prize drawing at this one &mdash; everybody gets something.</span>
+    </div>
+
+    <div id="wbk-step-time">
+      <p class="rf-meta" style="margin-bottom:.7rem;font-weight:600;color:var(--brown);">Pick your time:</p>
+      <button type="button" class="rf-time" data-session="wb23_1230" data-label="12:30 PM session">&#128340; 12:30 PM &mdash; 1:15 PM <small>45-minute reformer session</small></button>
+      <button type="button" class="rf-time" data-session="wb23_130" data-label="1:30 PM session">&#128340; 1:30 PM &mdash; 2:15 PM <small>45-minute reformer session</small></button>
+      <button type="button" class="rf-time" data-session="wb23_230" data-label="2:30 PM session">&#128336; 2:30 PM &mdash; 3:15 PM <small>45-minute reformer session</small></button>
+    </div>
+
+    <form id="wbk-step-form" style="display:none;" novalidate>
+      <div class="rf-chosen">Booking: <strong id="wbk-chosen-label"></strong> &middot; <a id="wbk-change-time" role="button" tabindex="0">change time</a></div>
+      <div class="rf-field"><label for="wbk-name">Full name</label><input type="text" id="wbk-name" autocomplete="name" placeholder="Your name"></div>
+      <div class="rf-field"><label for="wbk-email">Email</label><input type="email" id="wbk-email" autocomplete="email" placeholder="you@email.com"></div>
+      <div class="rf-field"><label for="wbk-phone">Mobile <span class="rf-opt">(optional, but the fastest way to reach you if something changes)</span></label><input type="tel" id="wbk-phone" autocomplete="tel" placeholder="(555) 123-4567"></div>
+      <div class="rf-ack"><input type="checkbox" id="wbk-sms"><label for="wbk-sms">Text me about future Auric Movement events.<span class="rf-policy">Separate from the above, and entirely optional &mdash; leave it unticked and you&rsquo;ll only ever hear from us about a class you booked. Reply STOP at any time.</span></label></div>
+      <div class="rf-field"><label for="wbk-referral">Did someone refer you? <span class="rf-opt">(optional)</span></label><input type="text" id="wbk-referral" autocomplete="off" placeholder="Their name (so we can thank them &#129293;)"></div>
+      <div class="rf-field"><label for="wbk-health">Anything we should know before class? <span class="rf-opt">(optional)</span></label><textarea id="wbk-health" rows="2" style="width:100%;padding:.6rem .7rem;border:1px solid var(--border);border-radius:10px;font-family:'Jost',sans-serif;font-size:1rem;background:#fff;color:#2c1a0e;resize:vertical;" placeholder="Injuries, health conditions, pregnancy, allergies&hellip;"></textarea></div>
+      <div class="rf-refundbox">
+        <h4>Refund policy</h4>
+        <p class="rf-refund-lead">All sales are final &mdash; no refunds or credits for cancellations, missed sessions, or no-shows.</p>
+        <p class="rf-refund-lead" style="margin-bottom:.7rem;"><strong>Can&rsquo;t make it?</strong> Pass your spot to a friend, up to 24 hours before. Email <a href="mailto:auricmovement@outlook.com" style="color:var(--gold-text);font-weight:600;">auricmovement@outlook.com</a> with both names and we&rsquo;ll sort it out.</p>
+        <div class="rf-refund-confirm">
+          <label class="rf-refund-check"><input type="checkbox" id="wbk-refund"><span>I have read and agree to the refund policy above.</span></label>
+          <label class="rf-refund-init">Your initials <input type="text" id="wbk-initials" maxlength="4" autocomplete="off" spellcheck="false" aria-label="Type your initials to confirm you have read the refund policy"></label>
+        </div>
+      </div>
+      <div class="rf-ack">
+        <input type="checkbox" id="wbk-waiver" disabled>
+        <label for="wbk-waiver">I have read and agree to the <a id="wbk-open-waiver" role="button" tabindex="0">liability waiver</a>. <span class="rf-opt">(open it to continue)</span></label>
+      </div>
+      <div id="wbk-waiver-box" style="display:none;max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:.75rem .85rem;margin:.2rem 0 .4rem;background:#fdfbf7;font-size:.82rem;line-height:1.6;color:#3d322a;"></div>
+      <div class="rf-field"><label for="wbk-sign">Signature &mdash; type your full name</label><input type="text" id="wbk-sign" autocomplete="off" placeholder="Type your full name to sign"></div>
+      <div class="rf-field">
+        <label for="wbk-sigpad">And draw your signature</label>
+        <div style="position:relative;">
+          <canvas id="wbk-sigpad" width="500" height="140" style="width:100%;height:140px;border:1px solid var(--border);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair;display:block;"></canvas>
+          <button type="button" id="wbk-sig-clear" style="position:absolute;top:6px;right:8px;background:#fff;border:1px solid var(--border);border-radius:6px;font-size:.72rem;padding:.2rem .55rem;cursor:pointer;font-family:'Jost',sans-serif;color:#8a5a2a;">Clear</button>
+        </div>
+      </div>
+      <div class="rf-err" id="wbk-form-err" role="alert"></div>
+      <button type="submit" class="rf-btn" id="wbk-continue" disabled>Continue to payment &rarr;</button>
+    </form>
+
+    <div id="wbk-step-pay" style="display:none;">
+      <p class="rf-meta" style="margin-bottom:1rem;">&#10004; You&rsquo;re all set, <strong id="wbk-pay-name"></strong>. Complete payment to lock your <strong id="wbk-pay-label"></strong> spot:</p>
+      <a id="wbk-pay-btn" class="rf-btn" style="text-decoration:none;display:block;text-align:center;" href="#" target="_blank" rel="noopener noreferrer">Pay $45 &rarr;</a>
+      <p class="rf-policy" style="margin-top:.9rem;">You&rsquo;ll get a Stripe receipt by email. Questions? auricmovement@outlook.com</p>
+      <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:.9rem;">
+        <button type="button" id="wbk-pay-later" class="rf-close-link" style="margin-top:0;">I&rsquo;ll pay later</button>
+        <p id="wbk-pay-later-note" class="rf-policy" style="display:none;margin-top:.7rem;color:#8a5a2a;">Got it &mdash; we&rsquo;ve saved your details. Heads up: <strong>spots aren&rsquo;t held and are released first come, first served until payment is received</strong>, so pay soon to secure your place.</p>
+      </div>
+    </div>
+
+    <div id="wbk-step-confirmed" style="display:none;">
+      <div class="rf-conf-banner">&#10004; Payment received &mdash; you&rsquo;re booked!</div>
+      <p class="rf-meta" style="margin:0 0 1rem;">See you <span id="wbk-conf-date">Sunday, November 22</span> for your <strong id="wbk-conf-label"></strong>. Come burn it off before the holiday &#127831;</p>
+      <p class="rf-meta" style="margin:0 0 1rem;">&#127903; You&rsquo;re entered to win a 4-class Valley Studio package &mdash; drawn at random at the event (must be present).</p>
+      <div id="wbk-conf-cal" class="rf-cal-wrap"></div>
+      <div class="bag-reserve-cta" style="margin:1.1rem 0 0;padding:.95rem 1.1rem;background:#fffdf9;border:1px solid #e6dbc8;border-radius:10px;">
+        <span style="display:block;font-family:Georgia,serif;font-size:1rem;color:#5A3A1A;font-weight:600;">&#128092; Want the AURIC MVMT bag too?</span>
+        <span style="display:block;font-size:.82rem;color:#6b5d4f;margin:.3rem 0 .35rem;line-height:1.55;">Reserve yours &mdash; $30, pay at pickup. No payment now &mdash; one click and we&rsquo;ll set one aside.</span>
+        <span style="display:block;font-size:.82rem;color:#9c6b34;font-weight:600;margin:0 0 .75rem;">Limited quantity &mdash; first come, first served. Reserve to hold yours.</span>
+        <button type="button" onclick="auricBagReserve(this,'auric_winter_blues_bk')" style="border:none;border-radius:999px;background:#5A3A1A;color:#f5efe0;font-family:inherit;font-weight:600;font-size:.82rem;letter-spacing:0;padding:.6rem 1.4rem;cursor:pointer;">Yes, reserve mine &#10022;</button>
+      </div>
+    </div>
+
+    <div class="rf-getting">
+      <h4>Getting there</h4>
+      <p><strong>Valley Studio</strong><br>45 Cherry Valley Ave, West Hempstead, NY 11552</p>
+      <p>Once you&rsquo;re there: head inside, make a right, and walk all the way down past the restroom &mdash; Valley Studio is at the very end on the right. Or use the <strong>Valley Studio</strong> sign entrance on the right side of the building.</p>
+      <div class="rf-wayfind" data-wayfind>
+        <p class="rf-wf-cap0"><strong>Photo walk-through</strong> &mdash; swipe or tap the arrows to follow the route from the front door.</p>
+        <div class="rf-wf-frame">
+          <div class="rf-wf-track">
+            <figure class="rf-wf-slide"><img src="wayfinding-1-enter.jpg" alt="Front entrance of Cherry Valley Sports" loading="lazy"><figcaption class="rf-wf-cap"><span>1</span>Enter here &mdash; Cherry Valley Sports front doors</figcaption></figure>
+            <figure class="rf-wf-slide"><img src="wayfinding-2-walk.jpg" alt="Turf hallway &mdash; keep walking then make a right" loading="lazy"><figcaption class="rf-wf-cap"><span>2</span>Keep walking down the turf, then make a right &mdash; <em>not</em> through the glass doors</figcaption></figure>
+            <figure class="rf-wf-slide"><img src="wayfinding-3-studio.jpg" alt="Main room with Valley Studio at the far end" loading="lazy"><figcaption class="rf-wf-cap"><span>3</span>Valley Studio is the door at the very end (restrooms on your right)</figcaption></figure>
+            <figure class="rf-wf-slide"><img src="wayfinding-4-alt.jpg" alt="Alternate entrance — Valley Studio, right side of the building" loading="lazy"><figcaption class="rf-wf-cap"><span>4</span>Or use Valley Studio&rsquo;s own entrance &mdash; right side of the building</figcaption></figure>
+          </div>
+          <button type="button" class="rf-wf-nav rf-wf-prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="rf-wf-nav rf-wf-next" aria-label="Next photo">&#8250;</button>
+        </div>
+        <div class="rf-wf-dots"></div>
+      </div>
+      <p style="margin-top:.5rem;">&#129355; <strong>Before you enter the studio:</strong> please leave your shoes outside, and bring all your personal belongings in with you &mdash; there are cubbies inside to store them.</p>
+      <p><a class="rf-map" href="https://maps.google.com/?q=45+Cherry+Valley+Ave+West+Hempstead+NY+11552" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a></p>
+    </div>
+
+    <button type="button" class="rf-close-link" id="winterbk-close2">Close</button>
+  </div>
+</div>
+
+<script>
+/* Turkey Burn! booking flow (self-contained; shares the reformer_registrations
+   table via event='winter-blues-brooklyn-2027-01-23'). */
+document.addEventListener('DOMContentLoaded', function(){
+  var card = document.getElementById('event-card-winter-bk');
+  var ov   = document.getElementById('winterbk-overlay');
+  if(!card || !ov) return;
+
+  var WBK_EVENT = 'winter-blues-brooklyn-2027-01-23';
+  // ⚠ NO STRIPE LINKS YET. Niara is sending them. The clone this block came
+  // from carried the Pre-Turkey Burn links, which would have charged a Winter
+  // Blues booker against the wrong product and left the webhook trying to
+  // match a turkey registration — so they are blanked rather than left to
+  // look plausible. The pay step refuses to open an empty link and says why,
+  // and the draft flag keeps the card off the page regardless. Paste the
+  // three links in, then clear the draft flag.
+  var WBK_LINKS = {
+    'wb23_1230': '',
+    'wb23_130':  '',
+    'wb23_230':  ''
+  };
+  var WBK_CAP = 6;
+
+  var _sb=null;
+  function sb(){
+    if(_sb) return _sb;
+    try { if(window.supabase && window.supabase.createClient){
+      _sb = window.supabase.createClient('https://qvmiwyxerotkqpbuhpun.supabase.co','sb_publishable_PHihtZqr-zBTcppyHSwSjg_klBABTpJ');
+    }} catch(e){}
+    return _sb;
+  }
+
+  var stepTime=document.getElementById('wbk-step-time'),
+      stepForm=document.getElementById('wbk-step-form'),
+      stepPay =document.getElementById('wbk-step-pay'),
+      chosenLabelEl=document.getElementById('wbk-chosen-label'),
+      nameEl=document.getElementById('wbk-name'), emailEl=document.getElementById('wbk-email'),
+      refEl=document.getElementById('wbk-referral'), healthEl=document.getElementById('wbk-health'),
+      refundEl=document.getElementById('wbk-refund'), initialsEl=document.getElementById('wbk-initials'), waiverEl=document.getElementById('wbk-waiver'),
+      signEl=document.getElementById('wbk-sign'), formErr=document.getElementById('wbk-form-err'),
+      continueBtn=document.getElementById('wbk-continue'),
+      waiverBox=document.getElementById('wbk-waiver-box');
+  var chosen=null, chosenLabel='';
+  var wbkSig=window.AuricSigPad(document.getElementById('wbk-sigpad'), document.getElementById('wbk-sig-clear'));
+
+  // `force` is for someone returning from Stripe: they have already paid, so
+  // the draft gate must not leave them staring at a blank page.
+  function openOv(force){
+    // Off the site while the date is being changed.
+    if(!force && window.auricDraftHidden && window.auricDraftHidden(WBK_EVENT)) return;
+    ov.style.display='flex'; document.body.style.overflow='hidden'; applyCap();
+  }
+  function closeOv(){ ov.style.display='none'; document.body.style.overflow=''; }
+  card.addEventListener('click', openOv);
+  document.getElementById('winterbk-close').addEventListener('click', closeOv);
+  document.getElementById('winterbk-close2').addEventListener('click', closeOv);
+  ov.addEventListener('click', function(e){ if(e.target===ov) closeOv(); });
+
+  Array.prototype.forEach.call(stepTime.querySelectorAll('.rf-time'), function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.disabled) return;
+      chosen=btn.getAttribute('data-session'); chosenLabel=btn.getAttribute('data-label');
+      chosenLabelEl.textContent=chosenLabel;
+      stepTime.style.display='none'; stepForm.style.display='';
+    });
+  });
+  document.getElementById('wbk-change-time').addEventListener('click', function(){
+    stepForm.style.display='none'; stepTime.style.display=''; chosen=null;
+  });
+
+  document.getElementById('wbk-open-waiver').addEventListener('click', function(){
+    if(!waiverBox.innerHTML){
+      var cl=(window.__RF_CLAUSES||[]);
+      var html=cl.map(function(c){ return '<p style="margin:0 0 .6rem;">'+c+'</p>'; }).join('');
+      html+='<p style="margin:.6rem 0 .2rem;font-weight:600;">Refund policy</p><p style="margin:0;">'+(window.__RF_REFUND_TEXT||'')+'</p>';
+      waiverBox.innerHTML=html;
+    }
+    var showing = waiverBox.style.display && waiverBox.style.display!=='none';
+    waiverBox.style.display = showing ? 'none' : 'block';
+    waiverEl.disabled=false;
+  });
+  function syncContinue(){ continueBtn.disabled = !(refundEl.checked && waiverEl.checked && initialsEl && initialsEl.value.trim().length >= 2); }
+  refundEl.addEventListener('change', syncContinue);
+  if(initialsEl) initialsEl.addEventListener('input', syncContinue);
+  waiverEl.addEventListener('change', syncContinue);
+
+  function applyCap(){
+    // Once the day has passed, stay sold out — post-event seat releases (credits)
+    // must not re-open a class that already happened.
+    if(window.auricLockIfClosed && window.auricLockIfClosed(WBK_EVENT, stepTime)) return;
+    if(window.auricLockIfPast && window.auricLockIfPast('2027-01-23', stepTime)) return;
+    // Held slots lock here, before anything is asked of the database.
+    if(window.auricLockHeldSessions) window.auricLockHeldSessions(WBK_EVENT, stepTime);
+    var c=sb(); if(!c) return;
+    try {
+      c.rpc('reformer_spot_counts').then(function(res){
+        if(!res||res.error||!res.data) return;
+        // Every session needs a key here. A session left out is never counted,
+        // so it never reaches its cap, never says Sold out and never offers a
+        // waitlist — it just keeps taking bookings. wb23_1230 was missing.
+        var paid={ 'wb23_1230':0,'wb23_130':0,'wb23_230':0 };
+        res.data.forEach(function(r){ if(paid[r.session]!==undefined) paid[r.session]=Number(r.paid)||0; });
+        Array.prototype.forEach.call(stepTime.querySelectorAll('.rf-time'), function(btn){
+          var s=btn.getAttribute('data-session'); var rem=WBK_CAP-(paid[s]||0);
+          var old=btn.querySelector('.rf-left-tag'); if(old) old.remove();
+          var so=btn.querySelector('.rf-soldout-tag'); if(so) so.remove();
+          if(window.auricWaitlistClear) window.auricWaitlistClear(btn);
+          btn.disabled=false; btn.classList.remove('rf-soldout');
+          // A held slot is not for sale however empty it is, so this comes
+          // before the seat count and skips it.
+          if(window.auricLockSession && window.auricLockSession(WBK_EVENT, s, btn)) return;
+          if(rem<=0){ btn.disabled=true; btn.classList.add('rf-soldout'); var t=document.createElement('small'); t.className='rf-soldout-tag'; t.textContent='Sold out'; btn.appendChild(t); if(window.auricWaitlistAppend) window.auricWaitlistAppend(btn, WBK_EVENT, s, btn.getAttribute('data-label')); }
+          else if(rem<=2){ var l=document.createElement('small'); l.className='rf-left-tag'; l.textContent='⚡ Almost sold out — only '+rem+' spot'+(rem===1?'':'s')+' left'; btn.appendChild(l); }
+        });
+      }, function(){});
+    } catch(e){}
+  }
+
+  stepForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!chosen){ formErr.textContent='Please pick a session time first.'; return; }
+    var name=nameEl.value.trim(), email=emailEl.value.trim(), sign=signEl.value.trim();
+    if(name.length<2){ formErr.textContent='Please enter your full name.'; nameEl.focus(); return; }
+    if(!/.+@.+\..+/.test(email)){ formErr.textContent='Please enter a valid email.'; emailEl.focus(); return; }
+    if(!refundEl.checked){ formErr.textContent='Please confirm you understand the refund policy.'; return; }
+    if(!waiverEl.checked){ formErr.textContent='Please open and agree to the liability waiver.'; return; }
+    if(sign.length<2){ formErr.textContent='Please type your full name to sign.'; signEl.focus(); return; }
+    if(wbkSig.isEmpty()){ formErr.textContent='Please draw your signature in the box.'; return; }
+    formErr.textContent='';
+    var nowIso=new Date().toISOString();
+    var rec={
+      name:name, email:email,
+// Given under a label saying it is for day-of updates about this
+// class. The tick below is a separate, explicit yes to marketing.
+phone: (document.getElementById('wbk-phone')||{}).value ? document.getElementById('wbk-phone').value.trim() : null,
+sms_events: !!(document.getElementById('wbk-sms')||{}).checked,
+session:chosen, session_label:chosenLabel,
+      referred_by: refEl.value.trim()||null, health:(healthEl.value.trim())||null,
+      signature:sign, signature_data:wbkSig.toDataURL(), clauses_agreed:(window.__RF_CLAUSES?window.__RF_CLAUSES.length:19),
+      refund_ack:true, refund_policy_text:(initialsEl && initialsEl.value.trim() ? '[Initialed "' + initialsEl.value.trim().toUpperCase() + '" at checkout] ' : '') + (window.__RF_REFUND_TEXT||''),
+      waiver_agreed:true, is_paid:false, created_at:nowIso, event:WBK_EVENT
+    };
+    try { var k='auric_winter_blues_bk'; var a=JSON.parse(localStorage.getItem(k)||'[]'); a.push(rec); localStorage.setItem(k,JSON.stringify(a)); } catch(e){}
+    try { var c=sb(); if(c) window.rfSafeInsert(c, rec); } catch(e){}
+    document.getElementById('wbk-pay-name').textContent=name.split(' ')[0];
+    document.getElementById('wbk-pay-label').textContent=chosenLabel;
+    var _link = WBK_LINKS[chosen] || '';
+    var _payBtn = document.getElementById('wbk-pay-btn');
+    _payBtn.href = _link || '#';
+    // An empty link means the Stripe product does not exist yet. Saying so
+    // beats a button that opens '#' and looks like a bug in the site.
+    if(!_link){
+      _payBtn.textContent = 'Payment link coming soon';
+      _payBtn.style.opacity = '.55'; _payBtn.style.pointerEvents = 'none';
+    }
+    stepForm.style.display='none'; stepPay.style.display='';
+    stepPay.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  document.getElementById('wbk-pay-later').addEventListener('click', function(){
+    document.getElementById('wbk-pay-later-note').style.display='block';
+    if(this._pp) return; this._pp=1;
+    window.auricSendPayPending && window.auricSendPayPending({ event:'winter-blues-brooklyn-2027-01-23',
+      name:(document.getElementById('wbk-name').value||'').trim(), email:(document.getElementById('wbk-email').value||'').trim(),
+      sessionLabel:(document.getElementById('wbk-pay-label').textContent||''), stripeUrl:(document.getElementById('wbk-pay-btn').getAttribute('href')||'') });
+  });
+  // Deep link from the shared flyer (/winter-blues-brooklyn) → open the booking popup.
+  // &s= preselects a time, the same way the Oct 10 and Nov 21 links do, so a
+  // button in an email lands on the form already set to that session. A held
+  // or sold-out time is left alone: the click is skipped and the reader picks
+  // from the list, rather than being dropped into a form they cannot finish.
+  try {
+    var _tq = new URLSearchParams(location.search);
+    if(_tq.get('book')==='winterbk'){
+      var _wks = _tq.get('s');
+      setTimeout(function(){
+        openOv();
+        if(!_wks) return;
+        setTimeout(function(){
+          var _tb = stepTime.querySelector('.rf-time[data-session="' + _wks + '"]');
+          if(_tb && !_tb.disabled) _tb.click();
+        }, 700);
+      }, 450);
+    }
+  } catch(e){}
+  // ── Payment confirmation (Stripe returns to ?paid=winterbk&s=wb23_130|wb23_230) ──
+  var WBK_CONF = {
+    'wb23_1230':    { label:'12:30 PM session', date:'Saturday, January 23', cal:'https://book.auricmovement.com/calendar/add/?e=winter-blues-bk-1230pm' },
+    'wb23_130':    { label:'1:30 PM session', date:'Saturday, January 23', cal:'https://book.auricmovement.com/calendar/add/?e=winter-blues-bk-130pm' },
+    'wb23_230':     { label:'2:30 PM session', date:'Saturday, January 23', cal:'https://book.auricmovement.com/calendar/add/?e=winter-blues-bk-230pm' }
+  };
+  function wbkShowConfirmed(sk){
+    var m=WBK_CONF[sk]||WBK_CONF['wb23_130'];
+    document.getElementById('wbk-conf-label').textContent=m.label;
+    var _tbd=document.getElementById('wbk-conf-date'); if(_tbd && m.date) _tbd.textContent=m.date;
+    var _tbh=document.getElementById('wbk-head-date'); if(_tbh && m.date) _tbh.textContent=m.date;
+    document.getElementById('wbk-conf-cal').innerHTML=window.auricCalButtons(m.cal);
+    stepTime.style.display='none'; stepForm.style.display='none'; stepPay.style.display='none';
+    document.getElementById('wbk-step-confirmed').style.display='';
+    openOv(true);
+    try { var arr=JSON.parse(localStorage.getItem('auric_winter_blues_bk')||'[]'); if(arr.length){ arr[arr.length-1].is_paid=true; localStorage.setItem('auric_winter_blues_bk', JSON.stringify(arr)); } } catch(e){}
+  }
+  try { var _wkp=new URLSearchParams(location.search); if(_wkp.get('paid')==='winterbk'){ var _wks=_wkp.get('s'); if(!WBK_CONF[_wks]) _wks='wb23_130'; setTimeout(function(){ wbkShowConfirmed(_wks); }, 300); } } catch(e){}
+});
+</script>
+
+<!-- ══ Winter Blues booking overlay (Sun Jan 31, Valley Studio, West Hempstead) ══ -->
+<div id="wintervs-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+  <div class="rf-modal">
+    <button type="button" class="rf-x" id="wintervs-close" aria-label="Close">&times;</button>
+    <div class="rf-eyebrow">Auric Movement</div>
+    <h2 class="rf-title">Winter Blues: A Reformer Reset</h2>
+    <p class="rf-meta"><span id="wvs-head-date">Sunday, January 31</span> &middot; Valley Studio, West Hempstead NY</p>
+    <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session &middot; limited spots</p>
+    <p class="rf-goodie">Beat the blues, embrace the burn &mdash; Riddim &#215; Kompa vibes &#127471;&#127474;&#127469;&#127481;</p>
+    <div class="rf-desc" data-rf-desc="winter-blues-valley-2027-01-31"></div>
+    <div class="rf-raffle">
+      <span class="rf-raffle-tag">&#127873; Complimentary gift</span>
+      <strong>Every paid attendee leaves with a gift from us.</strong>
+      <span class="rf-raffle-fine">No prize drawing at this one &mdash; everybody gets something.</span>
+    </div>
+
+    <div id="wvs-step-time">
+      <p class="rf-meta" style="margin-bottom:.7rem;font-weight:600;color:var(--brown);">Pick your time:</p>
+      <button type="button" class="rf-time" data-session="wb31_1030" data-label="10:30 AM session">&#128340; 10:30 AM &mdash; 11:15 AM <small>45-minute reformer session</small></button>
+      <button type="button" class="rf-time" data-session="wb31_1130" data-label="11:30 AM session">&#128340; 11:30 AM &mdash; 12:15 PM <small>45-minute reformer session</small></button>
+      <button type="button" class="rf-time" data-session="wb31_1230" data-label="12:30 PM session">&#128336; 12:30 PM &mdash; 1:15 PM <small>45-minute reformer session</small></button>
+    </div>
+
+    <form id="wvs-step-form" style="display:none;" novalidate>
+      <div class="rf-chosen">Booking: <strong id="wvs-chosen-label"></strong> &middot; <a id="wvs-change-time" role="button" tabindex="0">change time</a></div>
+      <div class="rf-field"><label for="wvs-name">Full name</label><input type="text" id="wvs-name" autocomplete="name" placeholder="Your name"></div>
+      <div class="rf-field"><label for="wvs-email">Email</label><input type="email" id="wvs-email" autocomplete="email" placeholder="you@email.com"></div>
+      <div class="rf-field"><label for="wvs-phone">Mobile <span class="rf-opt">(optional, but the fastest way to reach you if something changes)</span></label><input type="tel" id="wvs-phone" autocomplete="tel" placeholder="(555) 123-4567"></div>
+      <div class="rf-ack"><input type="checkbox" id="wvs-sms"><label for="wvs-sms">Text me about future Auric Movement events.<span class="rf-policy">Separate from the above, and entirely optional &mdash; leave it unticked and you&rsquo;ll only ever hear from us about a class you booked. Reply STOP at any time.</span></label></div>
+      <div class="rf-field"><label for="wvs-referral">Did someone refer you? <span class="rf-opt">(optional)</span></label><input type="text" id="wvs-referral" autocomplete="off" placeholder="Their name (so we can thank them &#129293;)"></div>
+      <div class="rf-field"><label for="wvs-health">Anything we should know before class? <span class="rf-opt">(optional)</span></label><textarea id="wvs-health" rows="2" style="width:100%;padding:.6rem .7rem;border:1px solid var(--border);border-radius:10px;font-family:'Jost',sans-serif;font-size:1rem;background:#fff;color:#2c1a0e;resize:vertical;" placeholder="Injuries, health conditions, pregnancy, allergies&hellip;"></textarea></div>
+      <div class="rf-refundbox">
+        <h4>Refund policy</h4>
+        <p class="rf-refund-lead">All sales are final &mdash; no refunds or credits for cancellations, missed sessions, or no-shows.</p>
+        <p class="rf-refund-lead" style="margin-bottom:.7rem;"><strong>Can&rsquo;t make it?</strong> Pass your spot to a friend, up to 24 hours before. Email <a href="mailto:auricmovement@outlook.com" style="color:var(--gold-text);font-weight:600;">auricmovement@outlook.com</a> with both names and we&rsquo;ll sort it out.</p>
+        <div class="rf-refund-confirm">
+          <label class="rf-refund-check"><input type="checkbox" id="wvs-refund"><span>I have read and agree to the refund policy above.</span></label>
+          <label class="rf-refund-init">Your initials <input type="text" id="wvs-initials" maxlength="4" autocomplete="off" spellcheck="false" aria-label="Type your initials to confirm you have read the refund policy"></label>
+        </div>
+      </div>
+      <div class="rf-ack">
+        <input type="checkbox" id="wvs-waiver" disabled>
+        <label for="wvs-waiver">I have read and agree to the <a id="wvs-open-waiver" role="button" tabindex="0">liability waiver</a>. <span class="rf-opt">(open it to continue)</span></label>
+      </div>
+      <div id="wvs-waiver-box" style="display:none;max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:.75rem .85rem;margin:.2rem 0 .4rem;background:#fdfbf7;font-size:.82rem;line-height:1.6;color:#3d322a;"></div>
+      <div class="rf-field"><label for="wvs-sign">Signature &mdash; type your full name</label><input type="text" id="wvs-sign" autocomplete="off" placeholder="Type your full name to sign"></div>
+      <div class="rf-field">
+        <label for="wvs-sigpad">And draw your signature</label>
+        <div style="position:relative;">
+          <canvas id="wvs-sigpad" width="500" height="140" style="width:100%;height:140px;border:1px solid var(--border);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair;display:block;"></canvas>
+          <button type="button" id="wvs-sig-clear" style="position:absolute;top:6px;right:8px;background:#fff;border:1px solid var(--border);border-radius:6px;font-size:.72rem;padding:.2rem .55rem;cursor:pointer;font-family:'Jost',sans-serif;color:#8a5a2a;">Clear</button>
+        </div>
+      </div>
+      <div class="rf-err" id="wvs-form-err" role="alert"></div>
+      <button type="submit" class="rf-btn" id="wvs-continue" disabled>Continue to payment &rarr;</button>
+    </form>
+
+    <div id="wvs-step-pay" style="display:none;">
+      <p class="rf-meta" style="margin-bottom:1rem;">&#10004; You&rsquo;re all set, <strong id="wvs-pay-name"></strong>. Complete payment to lock your <strong id="wvs-pay-label"></strong> spot:</p>
+      <a id="wvs-pay-btn" class="rf-btn" style="text-decoration:none;display:block;text-align:center;" href="#" target="_blank" rel="noopener noreferrer">Pay $45 &rarr;</a>
+      <p class="rf-policy" style="margin-top:.9rem;">You&rsquo;ll get a Stripe receipt by email. Questions? auricmovement@outlook.com</p>
+      <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:.9rem;">
+        <button type="button" id="wvs-pay-later" class="rf-close-link" style="margin-top:0;">I&rsquo;ll pay later</button>
+        <p id="wvs-pay-later-note" class="rf-policy" style="display:none;margin-top:.7rem;color:#8a5a2a;">Got it &mdash; we&rsquo;ve saved your details. Heads up: <strong>spots aren&rsquo;t held and are released first come, first served until payment is received</strong>, so pay soon to secure your place.</p>
+      </div>
+    </div>
+
+    <div id="wvs-step-confirmed" style="display:none;">
+      <div class="rf-conf-banner">&#10004; Payment received &mdash; you&rsquo;re booked!</div>
+      <p class="rf-meta" style="margin:0 0 1rem;">See you <span id="wvs-conf-date">Sunday, November 22</span> for your <strong id="wvs-conf-label"></strong>. Come burn it off before the holiday &#127831;</p>
+      <p class="rf-meta" style="margin:0 0 1rem;">&#127903; You&rsquo;re entered to win a 4-class Valley Studio package &mdash; drawn at random at the event (must be present).</p>
+      <div id="wvs-conf-cal" class="rf-cal-wrap"></div>
+      <div class="bag-reserve-cta" style="margin:1.1rem 0 0;padding:.95rem 1.1rem;background:#fffdf9;border:1px solid #e6dbc8;border-radius:10px;">
+        <span style="display:block;font-family:Georgia,serif;font-size:1rem;color:#5A3A1A;font-weight:600;">&#128092; Want the AURIC MVMT bag too?</span>
+        <span style="display:block;font-size:.82rem;color:#6b5d4f;margin:.3rem 0 .35rem;line-height:1.55;">Reserve yours &mdash; $30, pay at pickup. No payment now &mdash; one click and we&rsquo;ll set one aside.</span>
+        <span style="display:block;font-size:.82rem;color:#9c6b34;font-weight:600;margin:0 0 .75rem;">Limited quantity &mdash; first come, first served. Reserve to hold yours.</span>
+        <button type="button" onclick="auricBagReserve(this,'auric_winter_blues_vs')" style="border:none;border-radius:999px;background:#5A3A1A;color:#f5efe0;font-family:inherit;font-weight:600;font-size:.82rem;letter-spacing:0;padding:.6rem 1.4rem;cursor:pointer;">Yes, reserve mine &#10022;</button>
+      </div>
+    </div>
+
+    <div class="rf-getting">
+      <h4>Getting there</h4>
+      <p><strong>Valley Studio</strong><br>45 Cherry Valley Ave, West Hempstead, NY 11552</p>
+      <p>Once you&rsquo;re there: head inside, make a right, and walk all the way down past the restroom &mdash; Valley Studio is at the very end on the right. Or use the <strong>Valley Studio</strong> sign entrance on the right side of the building.</p>
+      <div class="rf-wayfind" data-wayfind>
+        <p class="rf-wf-cap0"><strong>Photo walk-through</strong> &mdash; swipe or tap the arrows to follow the route from the front door.</p>
+        <div class="rf-wf-frame">
+          <div class="rf-wf-track">
+            <figure class="rf-wf-slide"><img src="wayfinding-1-enter.jpg" alt="Front entrance of Cherry Valley Sports" loading="lazy"><figcaption class="rf-wf-cap"><span>1</span>Enter here &mdash; Cherry Valley Sports front doors</figcaption></figure>
+            <figure class="rf-wf-slide"><img src="wayfinding-2-walk.jpg" alt="Turf hallway &mdash; keep walking then make a right" loading="lazy"><figcaption class="rf-wf-cap"><span>2</span>Keep walking down the turf, then make a right &mdash; <em>not</em> through the glass doors</figcaption></figure>
+            <figure class="rf-wf-slide"><img src="wayfinding-3-studio.jpg" alt="Main room with Valley Studio at the far end" loading="lazy"><figcaption class="rf-wf-cap"><span>3</span>Valley Studio is the door at the very end (restrooms on your right)</figcaption></figure>
+            <figure class="rf-wf-slide"><img src="wayfinding-4-alt.jpg" alt="Alternate entrance — Valley Studio, right side of the building" loading="lazy"><figcaption class="rf-wf-cap"><span>4</span>Or use Valley Studio&rsquo;s own entrance &mdash; right side of the building</figcaption></figure>
+          </div>
+          <button type="button" class="rf-wf-nav rf-wf-prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="rf-wf-nav rf-wf-next" aria-label="Next photo">&#8250;</button>
+        </div>
+        <div class="rf-wf-dots"></div>
+      </div>
+      <p style="margin-top:.5rem;">&#129355; <strong>Before you enter the studio:</strong> please leave your shoes outside, and bring all your personal belongings in with you &mdash; there are cubbies inside to store them.</p>
+      <p><a class="rf-map" href="https://maps.google.com/?q=45+Cherry+Valley+Ave+West+Hempstead+NY+11552" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a></p>
+    </div>
+
+    <button type="button" class="rf-close-link" id="wintervs-close2">Close</button>
+  </div>
+</div>
+
+<script>
+/* Turkey Burn! booking flow (self-contained; shares the reformer_registrations
+   table via event='winter-blues-valley-2027-01-31'). */
+document.addEventListener('DOMContentLoaded', function(){
+  var card = document.getElementById('event-card-winter-vs');
+  var ov   = document.getElementById('wintervs-overlay');
+  if(!card || !ov) return;
+
+  var WVS_EVENT = 'winter-blues-valley-2027-01-31';
+  // ⚠ NO STRIPE LINKS YET. Niara is sending them. The clone this block came
+  // from carried the Pre-Turkey Burn links, which would have charged a Winter
+  // Blues booker against the wrong product and left the webhook trying to
+  // match a turkey registration — so they are blanked rather than left to
+  // look plausible. The pay step refuses to open an empty link and says why,
+  // and the draft flag keeps the card off the page regardless. Paste the
+  // three links in, then clear the draft flag.
+  var WVS_LINKS = {
+    'wb31_1030': '',
+    'wb31_1130': '',
+    'wb31_1230': ''
+  };
+  var WVS_CAP = 6;
+
+  var _sb=null;
+  function sb(){
+    if(_sb) return _sb;
+    try { if(window.supabase && window.supabase.createClient){
+      _sb = window.supabase.createClient('https://qvmiwyxerotkqpbuhpun.supabase.co','sb_publishable_PHihtZqr-zBTcppyHSwSjg_klBABTpJ');
+    }} catch(e){}
+    return _sb;
+  }
+
+  var stepTime=document.getElementById('wvs-step-time'),
+      stepForm=document.getElementById('wvs-step-form'),
+      stepPay =document.getElementById('wvs-step-pay'),
+      chosenLabelEl=document.getElementById('wvs-chosen-label'),
+      nameEl=document.getElementById('wvs-name'), emailEl=document.getElementById('wvs-email'),
+      refEl=document.getElementById('wvs-referral'), healthEl=document.getElementById('wvs-health'),
+      refundEl=document.getElementById('wvs-refund'), initialsEl=document.getElementById('wvs-initials'), waiverEl=document.getElementById('wvs-waiver'),
+      signEl=document.getElementById('wvs-sign'), formErr=document.getElementById('wvs-form-err'),
+      continueBtn=document.getElementById('wvs-continue'),
+      waiverBox=document.getElementById('wvs-waiver-box');
+  var chosen=null, chosenLabel='';
+  var wvsSig=window.AuricSigPad(document.getElementById('wvs-sigpad'), document.getElementById('wvs-sig-clear'));
+
+  // `force` is for someone returning from Stripe: they have already paid, so
+  // the draft gate must not leave them staring at a blank page.
+  function openOv(force){
+    // Off the site while the date is being changed.
+    if(!force && window.auricDraftHidden && window.auricDraftHidden(WVS_EVENT)) return;
+    ov.style.display='flex'; document.body.style.overflow='hidden'; applyCap();
+  }
+  function closeOv(){ ov.style.display='none'; document.body.style.overflow=''; }
+  card.addEventListener('click', openOv);
+  document.getElementById('wintervs-close').addEventListener('click', closeOv);
+  document.getElementById('wintervs-close2').addEventListener('click', closeOv);
+  ov.addEventListener('click', function(e){ if(e.target===ov) closeOv(); });
+
+  Array.prototype.forEach.call(stepTime.querySelectorAll('.rf-time'), function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.disabled) return;
+      chosen=btn.getAttribute('data-session'); chosenLabel=btn.getAttribute('data-label');
+      chosenLabelEl.textContent=chosenLabel;
+      stepTime.style.display='none'; stepForm.style.display='';
+    });
+  });
+  document.getElementById('wvs-change-time').addEventListener('click', function(){
+    stepForm.style.display='none'; stepTime.style.display=''; chosen=null;
+  });
+
+  document.getElementById('wvs-open-waiver').addEventListener('click', function(){
+    if(!waiverBox.innerHTML){
+      var cl=(window.__RF_CLAUSES||[]);
+      var html=cl.map(function(c){ return '<p style="margin:0 0 .6rem;">'+c+'</p>'; }).join('');
+      html+='<p style="margin:.6rem 0 .2rem;font-weight:600;">Refund policy</p><p style="margin:0;">'+(window.__RF_REFUND_TEXT||'')+'</p>';
+      waiverBox.innerHTML=html;
+    }
+    var showing = waiverBox.style.display && waiverBox.style.display!=='none';
+    waiverBox.style.display = showing ? 'none' : 'block';
+    waiverEl.disabled=false;
+  });
+  function syncContinue(){ continueBtn.disabled = !(refundEl.checked && waiverEl.checked && initialsEl && initialsEl.value.trim().length >= 2); }
+  refundEl.addEventListener('change', syncContinue);
+  if(initialsEl) initialsEl.addEventListener('input', syncContinue);
+  waiverEl.addEventListener('change', syncContinue);
+
+  function applyCap(){
+    // Once the day has passed, stay sold out — post-event seat releases (credits)
+    // must not re-open a class that already happened.
+    if(window.auricLockIfClosed && window.auricLockIfClosed(WVS_EVENT, stepTime)) return;
+    if(window.auricLockIfPast && window.auricLockIfPast('2027-01-31', stepTime)) return;
+    // Held slots lock here, before anything is asked of the database.
+    if(window.auricLockHeldSessions) window.auricLockHeldSessions(WVS_EVENT, stepTime);
+    var c=sb(); if(!c) return;
+    try {
+      c.rpc('reformer_spot_counts').then(function(res){
+        if(!res||res.error||!res.data) return;
+        // Every session needs a key here. A session left out is never counted,
+        // so it never reaches its cap, never says Sold out and never offers a
+        // waitlist — it just keeps taking bookings. wb31_1030 was missing.
+        var paid={ 'wb31_1030':0,'wb31_1130':0,'wb31_1230':0 };
+        res.data.forEach(function(r){ if(paid[r.session]!==undefined) paid[r.session]=Number(r.paid)||0; });
+        Array.prototype.forEach.call(stepTime.querySelectorAll('.rf-time'), function(btn){
+          var s=btn.getAttribute('data-session'); var rem=WVS_CAP-(paid[s]||0);
+          var old=btn.querySelector('.rf-left-tag'); if(old) old.remove();
+          var so=btn.querySelector('.rf-soldout-tag'); if(so) so.remove();
+          if(window.auricWaitlistClear) window.auricWaitlistClear(btn);
+          btn.disabled=false; btn.classList.remove('rf-soldout');
+          // A held slot is not for sale however empty it is, so this comes
+          // before the seat count and skips it.
+          if(window.auricLockSession && window.auricLockSession(WVS_EVENT, s, btn)) return;
+          if(rem<=0){ btn.disabled=true; btn.classList.add('rf-soldout'); var t=document.createElement('small'); t.className='rf-soldout-tag'; t.textContent='Sold out'; btn.appendChild(t); if(window.auricWaitlistAppend) window.auricWaitlistAppend(btn, WVS_EVENT, s, btn.getAttribute('data-label')); }
+          else if(rem<=2){ var l=document.createElement('small'); l.className='rf-left-tag'; l.textContent='⚡ Almost sold out — only '+rem+' spot'+(rem===1?'':'s')+' left'; btn.appendChild(l); }
+        });
+      }, function(){});
+    } catch(e){}
+  }
+
+  stepForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!chosen){ formErr.textContent='Please pick a session time first.'; return; }
+    var name=nameEl.value.trim(), email=emailEl.value.trim(), sign=signEl.value.trim();
+    if(name.length<2){ formErr.textContent='Please enter your full name.'; nameEl.focus(); return; }
+    if(!/.+@.+\..+/.test(email)){ formErr.textContent='Please enter a valid email.'; emailEl.focus(); return; }
+    if(!refundEl.checked){ formErr.textContent='Please confirm you understand the refund policy.'; return; }
+    if(!waiverEl.checked){ formErr.textContent='Please open and agree to the liability waiver.'; return; }
+    if(sign.length<2){ formErr.textContent='Please type your full name to sign.'; signEl.focus(); return; }
+    if(wvsSig.isEmpty()){ formErr.textContent='Please draw your signature in the box.'; return; }
+    formErr.textContent='';
+    var nowIso=new Date().toISOString();
+    var rec={
+      name:name, email:email,
+// Given under a label saying it is for day-of updates about this
+// class. The tick below is a separate, explicit yes to marketing.
+phone: (document.getElementById('wvs-phone')||{}).value ? document.getElementById('wvs-phone').value.trim() : null,
+sms_events: !!(document.getElementById('wvs-sms')||{}).checked,
+session:chosen, session_label:chosenLabel,
+      referred_by: refEl.value.trim()||null, health:(healthEl.value.trim())||null,
+      signature:sign, signature_data:wvsSig.toDataURL(), clauses_agreed:(window.__RF_CLAUSES?window.__RF_CLAUSES.length:19),
+      refund_ack:true, refund_policy_text:(initialsEl && initialsEl.value.trim() ? '[Initialed "' + initialsEl.value.trim().toUpperCase() + '" at checkout] ' : '') + (window.__RF_REFUND_TEXT||''),
+      waiver_agreed:true, is_paid:false, created_at:nowIso, event:WVS_EVENT
+    };
+    try { var k='auric_winter_blues_vs'; var a=JSON.parse(localStorage.getItem(k)||'[]'); a.push(rec); localStorage.setItem(k,JSON.stringify(a)); } catch(e){}
+    try { var c=sb(); if(c) window.rfSafeInsert(c, rec); } catch(e){}
+    document.getElementById('wvs-pay-name').textContent=name.split(' ')[0];
+    document.getElementById('wvs-pay-label').textContent=chosenLabel;
+    var _link = WVS_LINKS[chosen] || '';
+    var _payBtn = document.getElementById('wvs-pay-btn');
+    _payBtn.href = _link || '#';
+    // An empty link means the Stripe product does not exist yet. Saying so
+    // beats a button that opens '#' and looks like a bug in the site.
+    if(!_link){
+      _payBtn.textContent = 'Payment link coming soon';
+      _payBtn.style.opacity = '.55'; _payBtn.style.pointerEvents = 'none';
+    }
+    stepForm.style.display='none'; stepPay.style.display='';
+    stepPay.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  document.getElementById('wvs-pay-later').addEventListener('click', function(){
+    document.getElementById('wvs-pay-later-note').style.display='block';
+    if(this._pp) return; this._pp=1;
+    window.auricSendPayPending && window.auricSendPayPending({ event:'winter-blues-valley-2027-01-31',
+      name:(document.getElementById('wvs-name').value||'').trim(), email:(document.getElementById('wvs-email').value||'').trim(),
+      sessionLabel:(document.getElementById('wvs-pay-label').textContent||''), stripeUrl:(document.getElementById('wvs-pay-btn').getAttribute('href')||'') });
+  });
+  // Deep link from the shared flyer (/winter-blues-valley) → open the booking popup.
+  // &s= preselects a time, the same way the Oct 10 and Nov 21 links do, so a
+  // button in an email lands on the form already set to that session. A held
+  // or sold-out time is left alone: the click is skipped and the reader picks
+  // from the list, rather than being dropped into a form they cannot finish.
+  try {
+    var _tq = new URLSearchParams(location.search);
+    if(_tq.get('book')==='wintervs'){
+      var _wvk = _tq.get('s');
+      setTimeout(function(){
+        openOv();
+        if(!_wvk) return;
+        setTimeout(function(){
+          var _tb = stepTime.querySelector('.rf-time[data-session="' + _wvk + '"]');
+          if(_tb && !_tb.disabled) _tb.click();
+        }, 700);
+      }, 450);
+    }
+  } catch(e){}
+  // ── Payment confirmation (Stripe returns to ?paid=wintervs&s=wb31_1130|wb31_1230) ──
+  var WVS_CONF = {
+    'wb31_1030':    { label:'10:30 AM session', date:'Sunday, January 31', cal:'https://book.auricmovement.com/calendar/add/?e=winter-blues-vs-1030am' },
+    'wb31_1130':    { label:'11:30 AM session', date:'Sunday, January 31', cal:'https://book.auricmovement.com/calendar/add/?e=winter-blues-vs-1130am' },
+    'wb31_1230':     { label:'12:30 PM session', date:'Sunday, January 31', cal:'https://book.auricmovement.com/calendar/add/?e=winter-blues-vs-1230pm' }
+  };
+  function wvsShowConfirmed(sk){
+    var m=WVS_CONF[sk]||WVS_CONF['wb31_1130'];
+    document.getElementById('wvs-conf-label').textContent=m.label;
+    var _tbd=document.getElementById('wvs-conf-date'); if(_tbd && m.date) _tbd.textContent=m.date;
+    var _tbh=document.getElementById('wvs-head-date'); if(_tbh && m.date) _tbh.textContent=m.date;
+    document.getElementById('wvs-conf-cal').innerHTML=window.auricCalButtons(m.cal);
+    stepTime.style.display='none'; stepForm.style.display='none'; stepPay.style.display='none';
+    document.getElementById('wvs-step-confirmed').style.display='';
+    openOv(true);
+    try { var arr=JSON.parse(localStorage.getItem('auric_winter_blues_vs')||'[]'); if(arr.length){ arr[arr.length-1].is_paid=true; localStorage.setItem('auric_winter_blues_vs', JSON.stringify(arr)); } } catch(e){}
+  }
+  try { var _wvp=new URLSearchParams(location.search); if(_wvp.get('paid')==='wintervs'){ var _wvk=_wvp.get('s'); if(!WVS_CONF[_wvk]) _wvk='wb31_1130'; setTimeout(function(){ wvsShowConfirmed(_wvk); }, 300); } } catch(e){}
 });
 </script>
 
