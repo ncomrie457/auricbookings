@@ -150,10 +150,16 @@ get no confirmation email, only their Stripe receipt.
   (the manual "Confirm + email" button still works as always).
 - **Your manual button still works** for any edge case.
 - **Only reformer events** are auto-confirmed — Riddim & Kompa (West Hempstead,
-  and Brooklyn on Sept 26, Oct 10 and Nov 21), Halloween, and both Turkey Burns.
-  Other events' payments are safely ignored.
+  and Brooklyn on Sept 26, Oct 10 and Nov 21), Halloween, both Turkey Burns, and
+  both Winter Blues dates (Jan 23 and Jan 31). Other events' payments are safely
+  ignored.
 - **Every Maison Luxe date shares one confirmation template** (template_pq0dq1h).
   The date is filled in per booking, so a new Brooklyn date needs no new template —
   just its line in the helper, and a redeploy.
+- **Both Winter Blues dates share one template too** (template_zlyv5e4), but that
+  one names no venue in its HTML, because the two dates are in different studios.
+  The venue is passed in per event. A Winter Blues date added to the helper
+  without a venue entry makes the function **refuse to send** rather than email
+  someone a blank address — Stripe retries, and the Logs tab names the event.
 - To change confirmation wording, edit the EmailJS templates as usual — the function
   just triggers them.
