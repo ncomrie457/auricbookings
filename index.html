@@ -8966,17 +8966,19 @@ document.addEventListener('DOMContentLoaded', function(){
   if(!card || !ov) return;
 
   var WBK_EVENT = 'winter-blues-brooklyn-2027-01-23';
-  // ⚠ NO STRIPE LINKS YET. Niara is sending them. The clone this block came
-  // from carried the Pre-Turkey Burn links, which would have charged a Winter
-  // Blues booker against the wrong product and left the webhook trying to
-  // match a turkey registration — so they are blanked rather than left to
-  // look plausible. The pay step refuses to open an empty link and says why,
-  // and the draft flag keeps the card off the page regardless. Paste the
-  // three links in, then clear the draft flag.
+  // All three live. These are Jan 23's own Stripe products — the block was
+  // cloned from Nov 22 and arrived carrying the Pre-Turkey Burn links, which
+  // would have charged a Winter Blues booker against the wrong product and
+  // left the webhook hunting for a turkey registration. Blanked, then filled
+  // from the links Niara sent, one session at a time.
+  //
+  // An empty string here is not a bug: the pay step reads it, says "Payment
+  // link coming soon" and refuses the click, so a date can sell the times it
+  // has while one waits for its product.
   var WBK_LINKS = {
-    'wb23_1230': '',
-    'wb23_130':  '',
-    'wb23_230':  ''
+    'wb23_1230': 'https://buy.stripe.com/6oU00i0WS8yJ1JW24a9sk0v',
+    'wb23_130':  'https://buy.stripe.com/28EfZgaxs6qB88k1069sk0w',
+    'wb23_230':  'https://buy.stripe.com/7sY4gybBw3ep4W8dMS9sk0x'
   };
   var WBK_CAP = 6;
 
