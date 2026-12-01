@@ -17913,6 +17913,10 @@ document.addEventListener('DOMContentLoaded', function() {
   var RF_TB_TMPL_CONFIRM  = 'template_96eon3x';   // Turkey Burn! payment confirmation (TURKEY_BURN_CONFIRMATION_TEMPLATE.html) — sent via Resend
   var RF_WB_TMPL_CONFIRM  = 'template_zlyv5e4';   // Winter Blues payment confirmation (WINTER_BLUES_CONFIRMATION_TEMPLATE.html) — ONE template for both dates — sent via Resend
   var RF_TB_TMPL_THANKYOU = 'template_cnl8smi';  // Turkey Burn! post-event thank-you (TURKEY_BURN_THANKYOU_TEMPLATE.html) — sent via Resend
+  // ONE template for both Winter Blues dates, like the confirmation above.
+  // Nothing in its fixed copy names a venue or a day — {{event_date}} and
+  // {{venue_name}} carry that, and TY_EVENTS.vars supplies them per date.
+  var RF_WB_TMPL_THANKYOU = 'template_gvuxvo8';  // Winter Blues post-event thank-you (WINTER_BLUES_THANKYOU_TEMPLATE.html) — sent via Resend
   // The SECOND email, sent after the thank-you: "your photos are up", with
   // the link to /turkey-photos/ and the Auric Club.
   // (TURKEY_BURN_PHOTOS_TEMPLATE.html) — sent via Resend
@@ -21287,14 +21291,14 @@ document.addEventListener('DOMContentLoaded', function() {
     halloween: { event:'halloween-creek-2026-10-24',       tmpl:RF_HW_TMPL_THANKYOU, tmplVar:'RF_HW_TMPL_THANKYOU', label:'Shhh… Quiet on the Creek', where:'Valley Studio · Oct 24' },
     turkey:    { event:'turkey-burn-2026-11-22',           tmpl:RF_TB_TMPL_THANKYOU, tmplVar:'RF_TB_TMPL_THANKYOU', label:'Pre-Turkey Burn',          where:'Valley Studio · Nov 22' },
     tb28:      { event:'turkey-burn-2026-11-28',           tmpl:RF_TB_TMPL_THANKYOU, tmplVar:'RF_TB_TMPL_THANKYOU', label:'Post-Turkey Burn',         where:'Valley Studio · Nov 28' },
-    // ⚠ BORROWED TEMPLATES. Winter Blues has no thank-you of its own yet, so
-    // these point at the Riddim & Kompa ones — which means the email that goes
-    // out will carry Riddim & Kompa branding and name the wrong event. Fine as
-    // a placeholder, wrong to send. Either write WINTER_BLUES_THANKYOU as a
-    // repo file once the Resend path is in (see EMAIL_COST_PLAN.md) and point
-    // these at it, or don't press the button on these two dates.
-    winterbk:  { event:'winter-blues-brooklyn-2027-01-23', tmpl:RF_BK_TMPL_THANKYOU, tmplVar:'RF_BK_TMPL_THANKYOU', label:'Winter Blues',             where:'Maison Luxe · Jan 23' },
-    wintervs:  { event:'winter-blues-valley-2027-01-31', tmpl:RF_TMPL_THANKYOU,    tmplVar:'RF_TMPL_THANKYOU',    label:'Winter Blues',             where:'Valley Studio · Jan 31' }
+    // Both Winter Blues dates share ONE thank-you, so the day and the venue
+    // cannot live in the template — they ride in on `vars`. A row that uses
+    // RF_WB_TMPL_THANKYOU without them is refused below rather than sending
+    // an email with two blanks where the date and the studio should be.
+    winterbk:  { event:'winter-blues-brooklyn-2027-01-23', tmpl:RF_WB_TMPL_THANKYOU, tmplVar:'RF_WB_TMPL_THANKYOU', label:'Winter Blues',             where:'Maison Luxe · Jan 23',
+                 vars:{ event_date:'Saturday, January 23', venue_name:'Maison Luxe Pilates & Wellness' } },
+    wintervs:  { event:'winter-blues-valley-2027-01-31',   tmpl:RF_WB_TMPL_THANKYOU, tmplVar:'RF_WB_TMPL_THANKYOU', label:'Winter Blues',             where:'Valley Studio · Jan 31',
+                 vars:{ event_date:'Sunday, January 31',   venue_name:'Valley Studio' } }
   };
   // The two Turkey Burn dates share one thank-you template, so they share one
   // control: pick a date, or a single session within a date, and send only to
@@ -21455,6 +21459,17 @@ document.addEventListener('DOMContentLoaded', function() {
     if(!recips.length){ alert('Nobody is marked "✓ Attended" for '+eventLabel+' — '+where+' yet.\n\nTap "✓ Attended" on everyone who showed up first, then send. That way the '+kind+' only goes to people who actually came.'); return; }
     if(typeof emailjs==='undefined'){ alert('EmailJS not loaded.'); return; }
     if(thankTmpl.indexOf('REPLACE')!==-1){ alert('Set '+thankVar+' to your real EmailJS template id first.'); return; }
+    // One template, two dates: the shared Winter Blues thank-you names no day
+    // and no studio of its own, so the row has to supply them. A row that does
+    // not would send "Thank you for moving with us" with two blanks where the
+    // date and the venue belong. Refuse rather than send that.
+    if(!modeCfg && thankTmpl === RF_WB_TMPL_THANKYOU
+       && !(ty.vars && ty.vars.event_date && ty.vars.venue_name)){
+      alert('Nothing was sent.\n\n"'+which+'" uses the shared Winter Blues thank-you, '
+          + 'which carries no date or venue of its own — but its TY_EVENTS row has no '
+          + 'event_date/venue_name to fill them with.\n\nAdd vars to that row first.');
+      return;
+    }
     // Two sends pointing at one template is not an error — it is what
     // happens when an email is pasted over an existing template instead of
     // into a new one. It is only wrong in one direction: asking for the
@@ -21489,7 +21504,12 @@ document.addEventListener('DOMContentLoaded', function() {
           }
           var rec=list[i];
           if(btn){ btn.textContent='Sending... ('+(sent+failed)+'/'+list.length+')'; }
-          emailjs.send(EMAILJS_SERVICE_RESEND, thankTmpl, { from_name: rec.name, to_email: rec.email, event_name: eventLabel })
+          // A template shared by two dates needs the date and the venue passed
+          // in. TY_EVENTS.vars is where a row says what its own are; rows whose
+          // template names its event in the fixed copy simply have none.
+          var tyParams = { from_name: rec.name, to_email: rec.email, event_name: eventLabel };
+          if(ty.vars){ Object.keys(ty.vars).forEach(function(k){ tyParams[k] = ty.vars[k]; }); }
+          emailjs.send(EMAILJS_SERVICE_RESEND, thankTmpl, tyParams)
             .then(function(){ sent++; if(!isAltMode) rfTyRemember(rec.id); }).catch(function(err){ failed++; failedRecipients.push(rec.email); console.error('[rf '+kind+'] FAILED for '+rec.email, err); })
             .then(function(){ setTimeout(function(){ sendNext(i+1); }, 600); });
         }
