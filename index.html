@@ -11125,7 +11125,8 @@ document.addEventListener('DOMContentLoaded', function() {
   var TMPL_WL_OPEN    = 'template_upkcys7'; // Pilates \u2014 Waitlist Spot Opened
   var TMPL_ADMIN      = 'template_6qkcf8j'; // Admin Notification (shared)
   var TMPL_REMINDER_WEEK  = 'template_rvzyaff'; // Pilates \u2014 1-Week Reminder (branded HTML version)
-  var TMPL_RK_NEW_DATES   = 'template_0x7r3ty'; // Riddim & Kompa \u2014 new dates, to the interest list
+  var TMPL_RK_NEW_DATES   = 'template_0x7r3ty'; // Riddim & Kompa \u2014 new dates, to the interest list (Nov 21 & 22 \u2014 past)
+  var TMPL_WB_NEW_DATES   = 'template_6ha416l'; // Winter Blues \u2014 new dates (WINTER_BLUES_NEW_DATES_TEMPLATE.html)
   var TMPL_THANKYOU       = 'template_7oa2caj'; // Pilates \u2014 Post-Event Thank You
   var MC_TMPL_THANKYOU    = 'template_7oa2caj'; // Mat & Chat thank-you (MATCHAT_THANKYOU_TEMPLATE.html) \u2014 sent via Resend
   var TMPL_BLAST           = 'template_ncfk6or'; // Registration Open (shared)
@@ -20227,9 +20228,15 @@ document.addEventListener('DOMContentLoaded', function() {
      from Oct 10 to Nov 22 both were left behind, so the panel offered to
      send an email that no longer existed. Change RK_ND_DATES and both
      follow.                                                            */
-  // What template_0x7r3ty currently says. Keep this in step with
-  // RIDDIM_KOMPA_NEW_DATES_TEMPLATE.html whenever the dates change.
-  var RK_ND_DATES = 'Nov 21 & Nov 22';
+  // Which email this panel sends, and what it says. Keep BOTH in step with
+  // the template file whenever the dates change — the id decides what EmailJS
+  // actually sends, and RK_ND_DATES decides who counts as "already sent".
+  // Changing the dates therefore re-opens the whole list, which is right:
+  // whoever got the November email is exactly who needs the January one.
+  // Now: WINTER_BLUES_NEW_DATES_TEMPLATE.html (template_6ha416l).
+  // Was:  RIDDIM_KOMPA_NEW_DATES_TEMPLATE.html (template_0x7r3ty, Nov 21 & 22).
+  var RK_ND_TMPL  = TMPL_WB_NEW_DATES;
+  var RK_ND_DATES = 'Jan 23 & Jan 31';
   var RK_SENT_KEY = 'auric_rk_newdates_sent';
   // "Already sent" means already sent THIS email, not any email from here.
   // When the dates change the email is a different one, and someone who got
@@ -20304,7 +20311,7 @@ document.addEventListener('DOMContentLoaded', function() {
     html += '</div><div style="margin-top:.6rem;">'
       + '<button type="button" class="au-btn is-primary is-compact" onclick="rkNewDatesSend(this)">'
       + 'Send to the ticked people</button>'
-      + '<span class="au-meta" style="margin-left:.5rem;">' + escapeHTML(RK_ND_DATES) + ' · template_0x7r3ty</span>'
+      + '<span class="au-meta" style="margin-left:.5rem;">' + escapeHTML(RK_ND_DATES) + ' · ' + escapeHTML(RK_ND_TMPL) + '</span>'
       + '</div></div>';
     out.innerHTML = html;
     window._rkPick = {};
@@ -20322,6 +20329,25 @@ document.addEventListener('DOMContentLoaded', function() {
       .filter(Boolean);
     if(!picked.length){ alert('Nobody is ticked.'); return; }
     if(typeof emailjs === 'undefined'){ alert('EmailJS not loaded.'); return; }
+    // The only thing to click in this email is "Book your spot", pointing at
+    // book.auricmovement.com. While the Winter Blues dates are drafts there are
+    // no cards there, so everyone who clicks lands on a page with nothing to
+    // book — and an email cannot be unsent. Take them off draft, then send.
+    if(RK_ND_TMPL === TMPL_WB_NEW_DATES){
+      var wbDraft = [];
+      try {
+        Object.keys(window.AURIC_DRAFT_EVENTS || {}).forEach(function(k){
+          if(window.AURIC_DRAFT_EVENTS[k] && k.indexOf('winter-blues') === 0) wbDraft.push(k);
+        });
+      } catch(e){}
+      if(wbDraft.length){
+        alert('Not sent — the Winter Blues cards are still hidden.\n\n'
+              + wbDraft.length + ' date(s) on draft:\n   ' + wbDraft.join('\n   ')
+              + '\n\nThis email’s only button goes to book.auricmovement.com, '
+              + 'where there is nothing to book until they come off draft.');
+        return;
+      }
+    }
     var names = picked.map(function(p){ return (p.name || p.email); }).join('\n   ');
     if(!confirm('Send the ' + RK_ND_DATES + ' email to ' + picked.length + ' person(s)?\n\n   '
                 + names)) return;
@@ -20339,7 +20365,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
       }
       var p = picked[i];
-      emailjs.send(EMAILJS_SERVICE_RESEND, TMPL_RK_NEW_DATES, {
+      emailjs.send(EMAILJS_SERVICE_RESEND, RK_ND_TMPL, {
         from_name: (p.name || '').trim().split(' ')[0] || 'there',
         to_email:  p.email
       }).then(function(){ sent++; rkSentAdd(p.email); })
