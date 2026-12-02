@@ -1852,23 +1852,10 @@
     /* Halloween flyer is dark — letterbox in near-black so it blends. */
     #event-card-halloween .bq-event-photo { background:#140f0b; }
     #event-card-halloween .bq-event-photo img { object-fit: contain; }
-    /* Winter Blues. The frame is 2/3 (0.67); these two flyers are 0.83 and
-       0.80, so `cover` scaled them to the frame's height and sliced the sides
-       off — "+ complimentary gift" and the reformer went over the edge.
-       `contain` fits the whole flyer and letterboxes top and bottom instead,
-       in the same pale blue the Winter Blues emails use. ANY new flyer that
-       is not exactly 2:3 needs its card listed here too. */
-    #event-card-winter-vs .bq-event-photo { background:#e8eef5; }
-    #event-card-winter-vs .bq-event-photo img { object-fit: contain; }
-    /* …and give each frame its own flyer's shape, so `contain` fills it edge to
-       edge with no letterbox bars. The default 2/3 frame suits the older
-       flyers, which are exactly 1024x1536. These two are not, and they are not
-       the same as each other either, so they get a ratio each:
-         Brooklyn     1024 x 1280  =  4/5
-         W. Hempstead 1024 x 1229
-       A new flyer needs its own line here unless it is exactly 2:3. Match the
-       frame to the artwork and nothing is cropped and nothing is padded. */
-    #event-card-winter-vs .bq-event-photo { aspect-ratio: 1024 / 1229; }
+    /* Both January flyers were re-exported at 2:3, so neither needs a rule of
+       its own any more — the default frame fits them exactly. A future flyer
+       that is NOT 2:3 would need one: give its card the artwork's own
+       aspect-ratio rather than cropping it with the default `cover`. */
 
     /* City tag under an event title (distinguishes same-named events by location). */
     .bq-event-loc { font-family:'Jost',sans-serif; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-text); font-weight:600; margin:.3rem 0 0; display:flex; align-items:center; gap:.35rem; }
@@ -3360,7 +3347,7 @@
       <button type="button" id="event-card-winter-vs" class="bq-event scroll-reveal" data-event-id="winter-blues-valley-2027-01-31" data-draft-event="winter-blues-valley-2027-01-31" data-event-date="2027-01-31" data-event-name="New Year: Same Rhythm &#8212; West Hempstead" data-location="long-island" data-riddim="true">
         <div data-donor-badge-wrap="1" class="bq-donor-slot"></div>
         <div class="bq-event-photo">
-          <img src="winter-blues-valley-flyer.jpg?v=2" alt="New Year, Same Rhythm &#8212; a Riddim &#215; Kompa reformer Pilates experience hosted by Auric Movement at Valley Studio, Cherry Valley Sports Complex, West Hempstead NY. Sunday, January 31 &#183; 10:30, 11:30 AM &amp; 12:30 PM &#183; $45 per person &#183; all levels welcome &#183; complimentary gift." loading="lazy" decoding="async">
+          <img src="winter-blues-valley-flyer.jpg?v=3" alt="New Year, Same Rhythm &#8212; a Riddim &#215; Kompa reformer Pilates experience hosted by Auric Movement at Valley Studio, Cherry Valley Sports Complex, West Hempstead NY. Sunday, January 31 &#183; 10:30, 11:30 AM &amp; 12:30 PM &#183; $45 per person &#183; all levels welcome &#183; complimentary gift." loading="lazy" decoding="async">
         </div>
         <div class="bq-event-date">01.31.27 &#183; New Year: Same Rhythm</div>
         <div class="bq-event-name">New Year: <em>Same Rhythm</em></div>
