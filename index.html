@@ -10370,7 +10370,13 @@ document.addEventListener('DOMContentLoaded', function() {
   // ============================================================
   var PAST_EVENT_VIDEOS = [
     {
-      file:     'turkey-nov22-recap.mp4',   // self-hosted video in the repo
+      // The card shows the POSTER until someone presses play, so replacing the
+      // mp4 alone changes nothing a visitor can see — the old thumbnail just
+      // keeps sitting there. Both carry ?v=2 so a browser holding the November
+      // copies fetches the new ones; the poster is named explicitly because
+      // the fallback derives it from `file` and would trip over the query.
+      file:     'turkey-nov22-recap.mp4?v=2',   // self-hosted video in the repo
+      poster:   'turkey-nov22-recap-poster.jpg?v=2',
       title:    'Pre-Turkey Burn Recap',
       date:     'November 22, 2026',
       subtitle: 'Pre-Turkey Burn &middot; 11:30 AM &middot; Valley Studio',
