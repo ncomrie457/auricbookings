@@ -1862,6 +1862,16 @@
     #event-card-winter-vs .bq-event-photo { background:#e8eef5; }
     #event-card-winter-bk .bq-event-photo img,
     #event-card-winter-vs .bq-event-photo img { object-fit: contain; }
+    /* …and give each frame its own flyer's shape, so `contain` fills it edge to
+       edge with no letterbox bars. The default 2/3 frame suits the older
+       flyers, which are exactly 1024x1536. These two are not, and they are not
+       the same as each other either, so they get a ratio each:
+         Brooklyn     1024 x 1280  =  4/5
+         W. Hempstead 1024 x 1229
+       A new flyer needs its own line here unless it is exactly 2:3. Match the
+       frame to the artwork and nothing is cropped and nothing is padded. */
+    #event-card-winter-bk .bq-event-photo { aspect-ratio: 1024 / 1280; }
+    #event-card-winter-vs .bq-event-photo { aspect-ratio: 1024 / 1229; }
 
     /* City tag under an event title (distinguishes same-named events by location). */
     .bq-event-loc { font-family:'Jost',sans-serif; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-text); font-weight:600; margin:.3rem 0 0; display:flex; align-items:center; gap:.35rem; }
@@ -3780,10 +3790,17 @@
       document.addEventListener('DOMContentLoaded', function(){
         var mount = document.getElementById('bq-nextup');
         if(!mount) return;
-        var ids = ['event-card-recharge','event-card-reformer','event-card-reformer-bk',
-                   'event-card-reformer-o10','event-card-reformer-n21',
-                   'event-card-halloween','event-card-turkey',
-                   'event-card-matchat','event-card-pilates'];
+        // Read the cards off the page rather than naming them here. This list
+        // was hand-written, and the January dates were never added to it, so
+        // Next Up went on showing "nothing on sale this minute" and pointing at
+        // the interest lists for two events that were live and taking bookings.
+        // Every card that carries a date is a candidate; the guards below are
+        // what rule one out. The interest and bag cards have no date, so they
+        // are skipped here exactly as they were before.
+        var ids = Array.prototype.map.call(
+          document.querySelectorAll('.bq-event[data-event-date]'),
+          function(c){ return c.id; }
+        ).filter(Boolean);
         var today = new Date(); today.setHours(0,0,0,0);
         var best=null, bestDate=null;
         ids.forEach(function(id){
@@ -3904,14 +3921,25 @@
       /* Build the home "All Events" grid from the real event cards. */
       document.addEventListener('DOMContentLoaded', function(){
         var grid=document.getElementById('bq-allevents-grid'); if(!grid) return;
-        var items=[
-          {id:'event-card-reformer', tag:'Almost sold out', cls:'warn'},
-          {id:'event-card-reformer-bk', tag:'Almost sold out', cls:'warn'},
-          {id:'event-card-reformer-o10', tag:'Now booking', cls:'ok'},
-          {id:'event-card-reformer-n21', tag:'Now booking', cls:'ok'},
-          {id:'event-card-halloween', tag:'Now booking', cls:'ok'},
-          {id:'event-card-turkey', tag:'Now booking', cls:'ok'}
-        ];
+        // Built from the cards on the page, not from a list written by hand.
+        // The hand-written one never got the January dates, so this grid sat
+        // under an "Upcoming" heading showing nothing but the interest list and
+        // the bag while two events were live and taking bookings. Any card with
+        // a date is a candidate; isPastCard below drops the ones that have run.
+        //
+        // The pill is read off the card rather than typed here too. The old
+        // list carried two "Almost sold out" tags that were never tied to a
+        // seat count — they would have gone on saying it however many spots
+        // were left. Sold out is the one state the card actually knows.
+        var items = Array.prototype.map.call(
+          document.querySelectorAll('.bq-event[data-event-date]'),
+          function(c){
+            var sold = c.getAttribute('data-soldout') === 'true' || !!c.querySelector('.bq-event-status');
+            return { id: c.id,
+                     tag: sold ? 'Sold out'   : 'Now booking',
+                     cls: sold ? ''           : 'ok' };
+          }
+        ).filter(function(it){ return it.id; });
         // Headed "Upcoming", so it has to read in date order. Sorting on the
         // card's own data-event-date means adding a date here never puts it in
         // the wrong place — the hand-written order above is just the source list.
