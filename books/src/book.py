@@ -45,6 +45,8 @@ body { font-family: 'Nunito', sans-serif; color: #1a1a1a; -webkit-print-color-ad
 .foot .line { display: inline-block; width: 2.4in; border-bottom: 2px solid #1a1a1a; margin-left: 6px; transform: translateY(-3px); }
 .foot .brand { font-family: 'Fredoka'; font-weight: 500; font-size: 12px; }
 .spacer { flex: 1; }
+.compact .tile svg { width: 84%; margin: 0 auto; }
+.compact .grid { gap: 12px; }
 """
 
 

@@ -66,7 +66,7 @@ def greetings():
 
 
 def tile_page(title, sub, items, after=""):
-    return page(head(title, sub, BOOK) + tiles(items, BOOK) + after + foot())
+    return page(head(title, sub, BOOK) + tiles(items, BOOK) + after + foot(), "compact" if len(items) > 6 else "")
 
 
 def numbers():
@@ -191,7 +191,8 @@ def build():
         say("Ki legim ou pi renmen? Koloriye l!", "Which vegetable do you like best? Color it in!")))
     P_.append(tile_page("Lakay", "At home", [
         (I.house(), "Kay", "KYE · house"), (I.door(), "Pòt", "POHT · door"), (I.window(), "Fenèt", "feh-NET · window"),
-        (I.bed(), "Kabann", "kah-BAHN · bed"), (I.table(), "Tab", "TAHB · table"), (I.chair(), "Chèz", "SHEZ · chair")],
+        (I.bed(), "Kabann", "kah-BAHN · bed"), (I.table(), "Tab", "TAHB · table"), (I.chair(), "Chèz", "SHEZ · chair"),
+        (I.bathtub(), "Saldeben", "sahl-deh-BEN · bathroom"), (I.sink(), "Lavabo", "lah-vah-BOH · sink"), (I.toilet(), "Twalèt", "twah-LET · toilet")],
         say("Desinen chanm ou sou do paj la!", "Draw your room on the back of this page!")))
     fam = lambda **kw: bust((100, 70), r=40, **kw)
     P_.append(tile_page("Fanmi", "Family", [
