@@ -168,7 +168,7 @@ def back_cover(title, blurb_en, blurb_ky, inside, also, art):
           'She makes books that help families move, play and share their culture together.</div></div>'
           f'<div><div style="font-family:Fredoka;font-weight:600;font-size:20px">Ages 3–8</div><div style="font-size:15.5px;line-height:1.5;margin-top:4px">{also}</div></div></div>'
         + '<div style="position:absolute;left:0.62in;right:0.62in;bottom:0.55in;display:flex;justify-content:space-between;align-items:flex-end">'
-          '<div style="font-size:14px;line-height:1.5"><b style="font-family:Fredoka;font-weight:600;font-size:17px">Auric Movement</b><br>[PRICE]</div>'
+          '<div style="font-size:14px;line-height:1.5"><b style="font-family:Fredoka;font-weight:600;font-size:17px">Auric Movement LLC</b><br>[PRICE]</div>'
           '<div style="width:2in;height:1.2in;border:2px dashed #888;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#666">Leave blank:<br>barcode area</div></div>')
 
 
