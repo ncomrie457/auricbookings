@@ -123,20 +123,21 @@ def s_fish():
     j = dict(neck=(262, 330), hip=(362, 336),
              arms=[[(266, 322), (214, 300), (168, 292)], [(266, 340), (212, 330), (164, 324)]],
              legs=[[(362, 330), (420, 322), (480, 318)], [(362, 344), (420, 350), (480, 352)]])
-    out += kid(j, hair="short", face="grin", shoes=None, head_angle=-10)
+    out += kid(j, hair="back", face="none", eyes="none", shoes=None, head_angle=-90)
     return out
 
 
-def s_coconut():
-    out = sun((90, 90), 30) + cloud((260, 70), 0.7)
-    out += palm(510, GY + 6, 1.0, 1)
-    out += ground(600, GY, 520) + grass([100, 400])
-    out += shape("M440,470 q12,-16 24,0 q-12,10 -24,0 Z", THIN)
-    out += ellipse((290, 428), 180, 18, THIN)
-    j = dict(neck=(236, 392), hip=(330, 402),
-             arms=[[(246, 380), (262, 326), (318, 314)]],
-             legs=[[(326, 396), (282, 318), (352, 296)], [(334, 404), (298, 330), (370, 312)]])
-    out += kid(j, hair="short", face="grin", outfit="tee_pants", front_arms=(0,), shoes=None, head_angle=-80)
+def s_cat():
+    import icons
+    out = ground(600, GY, 520) + grass([60, 560]) + sun((520, 74), 30) + cloud((110, 80), 0.9)
+    out += mat((300, 440), 320, 36)
+    j = dict(neck=(236, 318), hip=(356, 318),
+             arms=[[(244, 312), (236, 366), (232, 420)], [(250, 326), (244, 374), (242, 424)]],
+             legs=[[(350, 320), (352, 414), (426, 420)], [(362, 328), (368, 418), (444, 424)]])
+    out += kid(j, hair="puffs", face="smile", shoes=None, head_angle=0)
+    out += (f'<path d="M232,270 Q300,226 372,272" fill="none" stroke="{INK}" stroke-width="2.6" '
+            f'stroke-dasharray="3 9" stroke-linecap="round"/>' + line("M362,262 L374,273 L358,278", 2.6))
+    out += g(icons.cat_sitting(0.9, 0, 0), "translate(500 372)")
     return out
 
 
@@ -204,9 +205,9 @@ def build():
         ("Ti pwason", "Little fish", s_fish,
          "Kouche sou vant ou. Lonje bra ou devan. Naje tankou yon ti pwason!",
          "Lie on your belly. Stretch your arms out in front. Swim like a little fish!"),
-        ("Kokoye", "Coconut", s_coconut,
-         "Kouche sou do ou. Sere jenou ou. Fè kò ou won tankou yon kokoye!",
-         "Lie on your back. Hug your knees. Curl up round like a coconut!"),
+        ("Ti chat", "Little cat", s_cat,
+         "Mete men ou ak jenou ou atè. Fè do ou won tankou yon chat. Miyaw!",
+         "Put your hands and knees on the floor. Round your back like a cat. Meow!"),
         ("Papiyon", "Butterfly", s_butterfly,
          "Chita. Mete pla pye ou ansanm. Bat zèl ou dousman!",
          "Sit down. Put the bottoms of your feet together. Flap your wings gently!"),
@@ -222,10 +223,10 @@ def build():
     from bonjou import back_cover  # imported here: bonjou.py imports from this file
     pages.append(back_cover(
         "Respire ak Mwen",
-        "Stretch, breathe and smile! Little ones grow tall like a mango tree, swim like a little fish and curl up like a coconut, "
+        "Stretch, breathe and smile! Little ones grow tall like a mango tree, swim like a little fish and stretch like a cat, "
         "learning Haitian Creole words as they move. Then they color every page.",
         "Yon liv pou timoun bouje, respire epi koloriye, an Kreyòl ak an Anglè.",
-        ["Seven gentle poses, each with a picture to color", "Mango tree, breathe, little fish, coconut, butterfly, the sea and slowly",
+        ["Seven gentle poses, each with a picture to color", "Mango tree, breathe, little fish, little cat, butterfly, the sea and slowly",
          "Simple Kreyòl and English directions to read aloud", "A calm way to start or end the day"],
         "Also try <b>Bonjou! My First Kreyòl Words</b> and <b>Ann Jwe Foutbòl! / Let's Play Soccer!</b>",
         butterfly((100, 88), 2.6)))

@@ -220,6 +220,13 @@ def head(c, r=38, hair="short", face="smile", angle=0, extras=(), eyes="open", n
         front.append(shape(f"M{P((r*0.2, -r*0.2))} Q{P((r*1.2, -r*0.36))} {P((r*1.62, -r*0.02))} Q{P((r*1.1, r*0.12))} {P((-r*0.2, -r*0.02))} Z"))
         front.append(circle((0, -r * 1.1), r * 0.1, THIN))
         front.append(line(f"M{P((0, -r*1.0))} Q{P((-r*0.3, -r*0.5))} {P((-r*0.25, -r*0.12))}", 2.4))
+    elif hair == "back":
+        # back of the head: hair covers almost all of it, only the nape shows
+        p0 = polar((0, 0), r * 1.06, 150); p1 = polar((0, 0), r * 1.06, 30)
+        d = f"M{P(p0)} A{f(r*1.06)},{f(r*1.06)} 0 1 1 {P(p1)} Q{P((r*0.55, r*0.78))} {P((r*0.2, r*0.6))} Q{P((0, r*0.75))} {P((-r*0.2, r*0.6))} Q{P((-r*0.55, r*0.78))} {P(p0)} Z"
+        front.append(shape(d))
+        for cx, cy in ((-r*0.45, -r*0.5), (r*0.1, -r*0.7), (r*0.5, -r*0.25), (-r*0.6, r*0.05), (0, -r*0.1), (-r*0.15, r*0.35), (r*0.4, r*0.25)):
+            front.append(arc((cx, cy), r * 0.13, 180, 330, 2.4))
     elif hair == "bald":
         front.append(line(f"M{P((-r*0.98, -r*0.15))} Q{P((-r*1.02, -r*0.55))} {P((-r*0.72, -r*0.6))}", THIN))
         front.append(line(f"M{P((r*0.98, -r*0.15))} Q{P((r*1.02, -r*0.55))} {P((r*0.72, -r*0.6))}", THIN))
@@ -228,7 +235,7 @@ def head(c, r=38, hair="short", face="smile", angle=0, extras=(), eyes="open", n
 
     # ears for short hair / bald
     ears = ""
-    if hair in ("short", "bald", "curly", "cap"):
+    if hair in ("short", "bald", "curly", "cap", "back"):
         ears = circle((-r * 0.98, r * 0.12), r * 0.2) + circle((r * 0.98, r * 0.12), r * 0.2)
 
     fc = []
