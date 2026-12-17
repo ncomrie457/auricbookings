@@ -10,7 +10,7 @@ Print-ready PDFs (US Letter, 8.5 × 11 in, all fonts embedded, every picture is 
 
 ## Still to fill in before printing
 
-- Back covers: `[YOUR WEBSITE] · [YOUR INSTAGRAM]` and `[PRICE]`.
+- Back covers: `[PRICE]`.
 - Have a native Kreyòl speaker read the new soccer book's sentences and pronunciations once.
 
 ## Rebuilding
