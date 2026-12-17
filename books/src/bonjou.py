@@ -134,6 +134,8 @@ def word_list():
         ("Fwi ak legim · Fruits and vegetables", [("Mango", "MAHN-goh", "mango"), ("Zaboka", "zah-boh-KAH", "avocado"), ("Bannann", "bah-NAHN", "plantain"), ("Kawòt", "kah-WOHT", "carrot"), ("Mayi", "mah-YEE", "corn")]),
         ("Manje · Food", [("Soup joumou", "soop zhoo-MOO", "pumpkin soup"), ("Diri ak pwa", "dee-REE ak PWAH", "rice and beans"), ("Griyo", "gree-YOH", "fried pork"), ("Pikliz", "peek-LEEZ", "spicy slaw")]),
         ("Bèt · Animals", [("Chen / Chat", "SHEN / SHAHT", "dog / cat"), ("Poul", "POOL", "chicken"), ("Kabrit", "kah-BREET", "goat"), ("Pwason", "pwah-SOHN", "fish")]),
+        ("Lakay · At home", [("Kay", "KYE", "house"), ("Pòt / Fenèt", "POHT / feh-NET", "door / window"), ("Kabann", "kah-BAHN", "bed"),
+                             ("Tab / Chèz", "TAHB / SHEZ", "table / chair"), ("Saldeben", "sahl-deh-BEN", "bathroom"), ("Lavabo", "lah-vah-BOH", "sink"), ("Twalèt", "twah-LET", "toilet")]),
     ]
     return page(head("Mo pou aprann", "Words to learn", BOOK) + word_grid(cols) + tip_box() + foot())
 
