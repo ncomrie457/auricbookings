@@ -277,7 +277,7 @@ def count_page():
 def maze(seed=7, cols=9, rows=9):
     rnd = random.Random(seed)
     cell = 54
-    ox, oy = (600 - cols * cell) / 2, 64
+    ox, oy = (600 - cols * cell) / 2, 54
     walls = {(c, r): {"N", "S", "E", "W"} for c in range(cols) for r in range(rows)}
     seen = {(0, 0)}
     stack = [(0, 0)]
@@ -300,10 +300,10 @@ def maze(seed=7, cols=9, rows=9):
         if r == rows - 1 and "S" in ws: d += f"M{f(x)},{f(y+cell)} L{f(x+cell)},{f(y+cell)} "
         if c == cols - 1 and "E" in ws: d += f"M{f(x+cell)},{f(y)} L{f(x+cell)},{f(y+cell)} "
     out = line(d, LW)
-    out += soccer_ball((ox + cell / 2, oy - 30), 22)
+    out += soccer_ball((ox + cell / 2, oy - 26), 20)
     gx = ox + (cols - 0.5) * cell
-    out += g(I.goal_icon(), f"translate({f(gx - 50)} {f(oy + rows*cell + 4)}) scale(0.5)")
-    return f'<div class="frame">{svg(out, 600, 660)}</div>'
+    out += g(I.goal_icon(), f"translate({f(gx - 40)} {f(oy + rows*cell + 2)}) scale(0.4)")
+    return f'<div class="frame">{svg(out, 600, 620)}</div>'
 
 
 def jersey_page():
@@ -371,7 +371,7 @@ def build():
         ("Moun yo · People", [("Jwè", "ZHWEH", "player"), ("Gadyen", "gah-DYEN", "goalkeeper"), ("Abit", "ah-BEET", "referee"), ("Antrenè", "ahn-treh-NEH", "coach"), ("Ekip", "eh-KEEP", "team"), ("Fanatik", "fah-nah-TEEK", "fan")]),
         ("Teren an · The field", [("Teren", "teh-REN", "field"), ("Gòl", "GAWL", "goal"), ("Filè", "fee-LEH", "net"), ("Liy mitan", "LEE mee-TAHN", "halfway line"), ("Drapo kwen", "drah-POH KWEN", "corner flag")]),
         ("Aksyon · Actions", [("Kouri", "koo-REE", "run"), ("Choute", "shoo-TAY", "kick"), ("Pase", "pah-SAY", "pass"), ("Kenbe", "ken-BAY", "catch / hold"), ("Sote", "soh-TAY", "jump")]),
-        ("Pawòl · Things to say", [("Ann jwe!", "ahn ZHWEH", "let's play!"), ("Gòl!", "GAWL", "goal!"), ("Byen jwe!", "BYEN ZHWEH", "good game!"), ("Pase m li!", "pah-SAY m lee", "pass it to me!")]),
+        ("Pawòl · Things to say", [("Ann jwe!", "ahn ZHWAY", "let's play!"), ("Gòl!", "GAWL", "goal!"), ("Byen jwe!", "BYEN ZHWAY", "good game!"), ("Pase m li!", "pah-SAY m lee", "pass it to me!")]),
         ("Kò ou · Your body", [("Pye", "PYAY", "foot"), ("Janm", "ZHAHM", "leg"), ("Jenou", "zheh-NOO", "knee"), ("Men", "MEN", "hand"), ("Tèt", "TET", "head")]),
     ]
     pages.append(page(head("Mo pou aprann", "Words to learn", BOOK) + word_grid(cols)

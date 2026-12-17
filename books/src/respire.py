@@ -219,7 +219,7 @@ def build():
          "Lie on your back. Close your eyes. Breathe slowly, slowly."),
     ]
     for t, sub, fn, ky, en in spreads:
-        pages.append(page(head(t, sub, BOOK) + scene(fn()) + say(ky, en) + foot()))
+        pages.append(page(head(t, sub, BOOK) + scene(fn(), extra_top=20) + say(ky, en) + foot()))
     from bonjou import back_cover  # imported here: bonjou.py imports from this file
     pages.append(back_cover(
         "Respire ak Mwen",

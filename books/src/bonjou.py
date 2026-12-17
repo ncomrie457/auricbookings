@@ -185,7 +185,7 @@ def build():
     P_.append(tile_page("Manje Ayisyen", "Haitian food", [
         (I.soup_joumou(), "Soup joumou", "soop zhoo-MOO · pumpkin soup"), (I.rice_beans(), "Diri ak pwa", "dee-REE ak PWAH · rice and beans"), (I.fried_plantain(), "Bannann peze", "bah-NAHN peh-ZAY · fried plantain"),
         (I.griyo(), "Griyo", "gree-YOH · fried pork"), (I.pikliz(), "Pikliz", "peek-LEEZ · spicy pickled slaw"), (I.akra(), "Akra", "ah-KRAH · malanga fritters")],
-        '<div class="note"><b>Soup joumou se soup endepandans lan. Nou manje l chak 1ye janvye.</b><br>Soup joumou is the independence soup. We eat it every January 1st.</div>'
+        '<div class="note"><b>Soup joumou se soup endepandans lan. Nou manje l chak 1ye janvye.</b><br><i style="font-weight:600">soop zhoo-MOO say soop en-day-pahn-DAHNS lahn. noo mahn-ZHAY l SHAHK pruh-MYAY zhahn-VYAY.</i><br>Soup joumou is the independence soup. We eat it every January 1st.</div>'
         + say("Ki manje ou pi renmen? Koloriye l!", "What's your favorite dish? Color it in!")))
     P_.append(tile_page("Legim", "Vegetables", [
         (I.carrot(), "Kawòt", "kah-WOHT · carrot"), (I.tomato(), "Tomat", "toh-MAHT · tomato"), (I.corn(), "Mayi", "mah-YEE · corn"),

@@ -45,12 +45,17 @@ body { font-family: 'Nunito', sans-serif; color: #1a1a1a; -webkit-print-color-ad
 .foot .line { display: inline-block; width: 2.4in; border-bottom: 2px solid #1a1a1a; margin-left: 6px; transform: translateY(-3px); }
 .foot .brand { font-family: 'Fredoka'; font-weight: 500; font-size: 12px; }
 .spacer { flex: 1; }
+.say .pr { font-size: 15px; font-weight: 600; font-style: italic; margin-top: 3px; letter-spacing: 0.2px; }
+.head .pr { font-style: italic; }
 .compact .tile svg { width: 84%; margin: 0 auto; }
 .compact .grid { gap: 12px; }
 """
 
 
 def head(title, sub, book):
+    from pron import TITLES
+    if title in TITLES:
+        sub = f'<span class="pr">{TITLES[title]}</span> · {sub}'
     return (f'<div class="head"><div><h1>{title}</h1><div class="sub">{sub}</div></div>'
             f'<div class="book">{book}</div></div>')
 
@@ -73,7 +78,9 @@ def tiles(items, book):
 
 
 def say(ky, en):
-    return f'<div class="say"><div class="ky">{ky}</div><div class="en">{en}</div></div>'
+    from pron import SENTENCES
+    pr = f'<div class="pr">{SENTENCES[ky]}</div>' if ky in SENTENCES else ""
+    return f'<div class="say"><div class="ky">{ky}</div>{pr}<div class="en">{en}</div></div>'
 
 
 def scene(content, w=600, h=520, extra_top=70):
