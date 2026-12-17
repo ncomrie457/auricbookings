@@ -11,7 +11,6 @@ Print-ready PDFs (US Letter, 8.5 × 11 in, all fonts embedded, every picture is 
 ## Still to fill in before printing
 
 - Back covers: `[YOUR WEBSITE] · [YOUR INSTAGRAM]` and `[PRICE]`.
-- Bonjou "Mo pou aprann" page: the box marked "Audio code goes here" is where the audio code image goes.
 - Have a native Kreyòl speaker read the new soccer book's sentences and pronunciations once.
 
 ## Rebuilding

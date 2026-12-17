@@ -135,7 +135,7 @@ def word_list():
         ("Manje · Food", [("Soup joumou", "soop zhoo-MOO", "pumpkin soup"), ("Diri ak pwa", "dee-REE ak PWAH", "rice and beans"), ("Griyo", "gree-YOH", "fried pork"), ("Pikliz", "peek-LEEZ", "spicy slaw")]),
         ("Bèt · Animals", [("Chen / Chat", "SHEN / SHAHT", "dog / cat"), ("Poul", "POOL", "chicken"), ("Kabrit", "kah-BREET", "goat"), ("Pwason", "pwah-SOHN", "fish")]),
     ]
-    return page(head("Mo pou aprann", "Words to learn", BOOK) + word_grid(cols) + qr_box() + foot())
+    return page(head("Mo pou aprann", "Words to learn", BOOK) + word_grid(cols) + tip_box() + foot())
 
 
 def word_grid(cols):
@@ -146,13 +146,11 @@ def word_grid(cols):
     return f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 34px">{html}</div>'
 
 
-def qr_box():
-    return ('<div style="margin-top:24px;border:3px solid #1a1a1a;border-radius:20px;padding:16px;display:flex;gap:20px;align-items:center">'
-            '<div style="width:1.25in;height:1.25in;border:2.5px dashed #1a1a1a;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;flex:none">Audio code<br>goes here</div>'
-            '<div><div style="font-family:Fredoka;font-weight:600;font-size:22px">Koute! / Listen!</div>'
-            '<div style="font-size:15px;line-height:1.45;margin-top:4px">For grown-ups: scan the code to hear every word said by a native speaker. '
-            'Say the words out loud together while you color. Mistakes are part of learning!</div></div></div>')
-
+def tip_box():
+    return ('<div style="margin-top:24px;border:3px solid #1a1a1a;border-radius:20px;padding:16px 20px">'
+            '<div style="font-family:Fredoka;font-weight:600;font-size:22px">Di l fò! / Say it out loud!</div>'
+            '<div style="font-size:15px;line-height:1.45;margin-top:4px">For grown-ups: say the words out loud together while you color. '
+            'Mistakes are part of learning!</div></div>')
 
 def back_cover(title, blurb_en, blurb_ky, inside, also, art):
     lis = "".join(f"<li>{x}</li>" for x in inside)
