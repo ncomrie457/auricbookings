@@ -72,18 +72,23 @@ def burst(c, r=26):
 
 # ------------------------------------------------------------------ poses
 def kick_pose(dx=0, dy=0, s=1.0):
+    """Follow-through of a kick facing right: the kicking leg swings forward and down,
+    meeting the ball low. Returns the joints and the ball center at the moment of contact."""
     def T(x, y): return (dx + x * s, dy + y * s)
-    return dict(neck=T(270, 262), hip=T(262, 340),
-                arms=[[T(262, 270), T(228, 292), T(206, 276)], [T(278, 272), T(306, 250), T(328, 234)]],
-                legs=[[T(256, 342), T(254, 390), T(252, 436), (1, 0)], [T(270, 342), T(318, 366), T(360, 346), (1, -0.3)]])
+    j = dict(neck=T(262, 264), hip=T(262, 342),
+             arms=[[T(254, 272), T(222, 290), T(200, 274)], [T(270, 274), T(300, 260), T(322, 246)]],
+             legs=[[T(256, 344), T(250, 392), T(254, 436), (1, 0)],
+                   [T(268, 344), T(306, 380), T(338, 412), (1, 0.15)]])
+    return j, T(374, 410)
 
 
 def s_cover():
     out = pitch() + grass([60, 560])
     out += goal_front(330, GY - 2, 240, 140)
     out += sun((520, 70), 30) + cloud((110, 70), 0.9) + cloud((300, 46), 0.6)
-    out += kid(kick_pose(-90, 6, 1.0), hair="braids", outfit="jersey", jersey="9", shoes="cleats", socks=True, face="grin")
-    out += soccer_ball((322, 336), 24) + motion((290, 340), 3, 34, 180)
+    j, b = kick_pose(-90, 6, 1.0)
+    out += kid(j, hair="braids", outfit="jersey", jersey="9", shoes="cleats", socks=True, face="grin")
+    out += soccer_ball(b, 22) + line(f"M{P(add(b, (26, -18)))} l14,-8 M{P(add(b, (30, 0)))} l16,0 M{P(add(b, (26, 18)))} l14,8", THIN)
     out += kid(stand(470, GY + 6, "cheer", 1.0, "wide"), hair="short", outfit="jersey", jersey="4", shoes="cleats", socks=True, eyes="happy", face="grin")
     return out
 
@@ -118,19 +123,21 @@ def s_dribble():
 def s_kick():
     out = pitch() + grass([60, 560]) + sun((90, 70), 28)
     out += goal_front(420, GY - 2, 160, 110)
-    out += kid(kick_pose(-30, -42, 1.12), hair="pony", outfit="jersey", jersey="8", shoes="cleats", socks=True, face="grin")
-    out += soccer_ball((430, 330), 24) + motion((398, 336), 3, 40, 175)
+    j, b = kick_pose(-30, -42, 1.12)
+    out += kid(j, hair="pony", outfit="jersey", jersey="8", shoes="cleats", socks=True, face="grin")
+    out += soccer_ball(add(b, (60, -40)), 24) + motion(add(b, (28, -22)), 3, 40, 200)
     return out
 
 
 def s_pass():
     out = pitch() + grass([300, 560]) + cloud((300, 60), 0.9)
-    out += kid(kick_pose(-120, 30, 0.95), hair="short", outfit="jersey", jersey="5", shoes="cleats", socks=True, face="grin")
+    jp, bp = kick_pose(-120, 30, 0.95)
+    out += kid(jp, hair="short", outfit="jersey", jersey="5", shoes="cleats", socks=True, face="grin")
     j = stand(470, GY + 6, "down", 1.0, "wide")
     j["arms"][1] = [j["arms"][1][0], (520, 290), (548, 268)]
     out += kid(j, hair="braids", outfit="jersey", jersey="6", shoes="cleats", socks=True, face="grin")
-    out += soccer_ball((300, 418), 20)
-    out += dashed_arrow([(326, 408), (370, 390), (410, 404)])
+    out += soccer_ball(bp, 20)
+    out += dashed_arrow([add(bp, (28, -6)), (340, 384), (410, 404)])
     return out
 
 
