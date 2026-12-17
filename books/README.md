@@ -5,7 +5,7 @@ Print-ready PDFs (US Letter, 8.5 × 11 in, all fonts embedded, every picture is 
 | File | Pages |
 | --- | --- |
 | `Bonjou_My_First_Kreyol_Words.pdf` | 14 |
-| `Respire_ak_Mwen_Breathe_With_Me.pdf` | 8 |
+| `Respire_ak_Mwen_Breathe_With_Me.pdf` | 9 (back cover added) |
 | `Ann_Jwe_Foutbol_Lets_Play_Soccer.pdf` | 18 (new) |
 
 ## Still to fill in before printing

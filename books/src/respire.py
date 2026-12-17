@@ -219,6 +219,16 @@ def build():
     ]
     for t, sub, fn, ky, en in spreads:
         pages.append(page(head(t, sub, BOOK) + scene(fn()) + say(ky, en) + foot()))
+    from bonjou import back_cover  # imported here: bonjou.py imports from this file
+    pages.append(back_cover(
+        "Respire ak Mwen",
+        "Stretch, breathe and smile! Little ones grow tall like a mango tree, swim like a little fish and curl up like a coconut, "
+        "learning Haitian Creole words as they move. Then they color every page.",
+        "Yon liv pou timoun bouje, respire epi koloriye, an Kreyòl ak an Anglè.",
+        ["Seven gentle poses, each with a picture to color", "Mango tree, breathe, little fish, coconut, butterfly, the sea and slowly",
+         "Simple Kreyòl and English directions to read aloud", "A calm way to start or end the day"],
+        "Also try <b>Bonjou! My First Kreyòl Words</b> and <b>Ann Jwe Foutbòl! / Let's Play Soccer!</b>",
+        butterfly((100, 88), 2.6)))
     return doc("Respire ak Mwen coloring book", pages)
 
 
