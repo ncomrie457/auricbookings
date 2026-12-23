@@ -1192,6 +1192,10 @@
       color: var(--gold-text);
       margin-bottom: .85rem;
     }
+    /* On the circle teaser's cream panel the standard gold lands at 4.16:1,
+       just under AA. Darkened here only -- the token is shared with hover
+       states on the dark footer, where a darker gold would read worse. */
+    .bq-circle-teaser .bq-section-eyebrow { color: #905e31; }
     .bq-section-title {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 400;
@@ -1396,7 +1400,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size:1rem;
-      color: rgba(240,230,214,.55);
+      color: rgba(240,230,214,.66);
       margin-bottom: 1.75rem;
     }
 
@@ -1430,7 +1434,7 @@
       padding-top: 1.5rem;
       font-family: 'Jost', sans-serif;
       font-size:.72rem;
-      color: rgba(240,230,214,.5);
+      color: rgba(240,230,214,.66);
       letter-spacing:.06em;
       display: flex;
       flex-wrap: wrap;
@@ -4082,7 +4086,7 @@
             mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%202l2.9%206.3%206.9.8-5.1%204.7%201.4%206.8L12%2017.3%205.9%2020.6l1.4-6.8L2.2%209.1l6.9-.8z'%20fill='%23000'/%3E%3C/svg%3E") no-repeat center/100% 100%;}
           .am-testi .am-quote{font-size:.82rem;line-height:1.62;color:#3d322a;margin:0 0 .85rem;}
           .am-testi .am-who{font-size:.82rem;font-weight:600;color:#9a6535;letter-spacing:0;}
-          .am-testi .am-src{font-weight:400;color:#a99483;letter-spacing:.06em;}
+          .am-testi .am-src{font-weight:400;color:#856e5c;letter-spacing:.06em;}
           .am-testi .am-src-g{color:#9a6535;}
           .am-testi .am-src::before{content:"\00b7";margin:0 .35em;}
           /* Eighteen reviews is a wall, and people read about three. Show three
@@ -4273,7 +4277,7 @@
         .bq-partners-imgwrap{width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#f3ecdd;display:flex;align-items:center;justify-content:center;}
         .bq-partners-imgwrap img{width:100%;height:100%;object-fit:cover;display:block;}
         .bq-partners-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#3b4a2f;margin:.7rem 0 .1rem;font-weight:600;}
-        .bq-partners-event{font-family:'Jost',sans-serif;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#a9853f;margin-bottom:.35rem;}
+        .bq-partners-event{font-family:'Jost',sans-serif;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#8e7035;margin-bottom:.35rem;}
         .bq-partners-handle{font-family:'Jost',sans-serif;font-size:.82rem;color:#6b5c46;text-decoration:none;}
         .bq-partners-handle:hover{color:#a9853f;}
         .bq-partners-arrow{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid #d9cba6;background:#fff;color:#3b4a2f;font-size:1.25rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;}
@@ -6989,7 +6993,7 @@ Can't wait to move and connect with you!</textarea>
       <button class="modal-close" id="close-accessibility-btn" aria-label="Close accessibility statement">&#10005;</button>
     </div>
     <div class="modal-body">
-      <p><em>Effective Date: May 2026 &#183; Last updated: May 2026</em></p>
+      <p><em>Effective Date: May 2026 &#183; Last updated: December 2026</em></p>
       <h4>1. Our Commitment</h4>
       <p>Auric Movement LLC is committed to ensuring digital accessibility for people with disabilities. We are continually improving the user experience for everyone and applying the relevant accessibility standards.</p>
       <h4>2. Conformance Status</h4>
@@ -6998,10 +7002,11 @@ Can't wait to move and connect with you!</textarea>
       <p>To support accessibility, this site includes:</p>
       <ul>
         <li>Semantic HTML and ARIA landmarks for assistive technologies</li>
-        <li>Keyboard-accessible navigation, forms, modals, and accordions</li>
+        <li>Keyboard-accessible navigation, forms, and accordions</li>
+        <li>Booking dialogs that announce themselves to screen readers, move focus into the dialog when it opens, keep Tab inside it, close on Escape, and return focus to where you were when they close</li>
         <li>Visible focus indicators on all interactive elements</li>
         <li>Alt text on meaningful images</li>
-        <li>Color contrast that meets or exceeds 4.5:1 for body text</li>
+        <li>Color contrast of at least 4.5:1 for body text, verified with automated testing against WCAG 2.1 AA</li>
         <li>Honor of the <code>prefers-reduced-motion</code> setting (animations are minimized when this is enabled in your operating system)</li>
         <li>Skip-to-main-content link for screen reader and keyboard users</li>
         <li>Live region announcements (<code>aria-live</code>) for status updates</li>
@@ -7014,6 +7019,7 @@ Can't wait to move and connect with you!</textarea>
       <p>Despite our efforts, some content may not yet be fully accessible:</p>
       <ul>
         <li>Embedded YouTube videos rely on YouTube's built-in player accessibility &#8212; captions depend on the source video.</li>
+        <li>Our guest testimonial video does not yet have captions. A captioned version is in progress; in the meantime, email us and we will send you a written transcript.</li>
         <li>Third-party tools embedded on this site (Stripe payment buttons, EmailJS forms) follow those providers' accessibility implementations, which we cannot fully control.</li>
       </ul>
       <h4>6. Feedback &amp; Requests</h4>
@@ -7139,11 +7145,11 @@ Can't wait to move and connect with you!</textarea>
   #cr-waiver-modal #cr-waiver-agree-btn:disabled{opacity:.45;cursor:not-allowed;}
   #cr-waiver-modal #cr-waiver-cancel{background:#fff;color:#3d322a;}
 </style>
-<div id="reformer-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+<div id="reformer-overlay" role="dialog" aria-modal="true" aria-labelledby="reformer-dlg-title" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
   <div class="rf-modal">
     <button type="button" class="rf-x" id="reformer-close" aria-label="Close">&times;</button>
     <div class="rf-eyebrow">Auric Movement</div>
-    <h2 class="rf-title">Riddim &amp; Kompa on the Reformer</h2>
+    <h2 id="reformer-dlg-title" class="rf-title">Riddim &amp; Kompa on the Reformer</h2>
     <p class="rf-meta">Sunday, September 13 &middot; Valley Studio, West Hempstead</p>
     <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session &middot; limited spots</p>
     <p class="rf-goodie">Every spot includes a complimentary goodie bag &#127873;</p>
@@ -7804,11 +7810,11 @@ Can't wait to move and connect with you!</textarea>
 </div>
 
 <!-- ══════════ Riddim & Kompa on the Reformer — BROOKLYN booking overlay ══════════ -->
-<div id="reformer-bk-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+<div id="reformer-bk-overlay" role="dialog" aria-modal="true" aria-labelledby="reformer-bk-dlg-title" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
   <div class="rf-modal">
     <button type="button" class="rf-x" id="reformer-bk-close" aria-label="Close">&times;</button>
     <div class="rf-eyebrow">Auric Movement</div>
-    <h2 class="rf-title">Riddim &amp; Kompa on the Reformer</h2>
+    <h2 id="reformer-bk-dlg-title" class="rf-title">Riddim &amp; Kompa on the Reformer</h2>
     <p class="rf-meta">Saturday, September 26 &middot; Maison Luxe Pilates &amp; Wellness, Brooklyn</p>
     <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session</p>
     <p class="rf-goodie">Every spot includes a complimentary goodie bag &#127873;</p>
@@ -8050,11 +8056,11 @@ session:chosen, session_label:chosenLabel,
 </script>
 
 <!-- ══════════ Riddim & Kompa on the Reformer — BROOKLYN booking overlay — Saturday, October 10 (DRAFT) ══════════ -->
-<div id="reformer-o10-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+<div id="reformer-o10-overlay" role="dialog" aria-modal="true" aria-labelledby="reformer-o10-dlg-title" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
   <div class="rf-modal">
     <button type="button" class="rf-x" id="reformer-o10-close" aria-label="Close">&times;</button>
     <div class="rf-eyebrow">Auric Movement</div>
-    <h2 class="rf-title">Riddim &amp; Kompa on the Reformer</h2>
+    <h2 id="reformer-o10-dlg-title" class="rf-title">Riddim &amp; Kompa on the Reformer</h2>
     <p class="rf-meta">Saturday, October 10 &middot; Maison Luxe Pilates &amp; Wellness, Brooklyn</p>
     <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session</p>
     <p class="rf-goodie">Every spot includes a complimentary goodie bag &#127873;</p>
@@ -8328,11 +8334,11 @@ session:chosen, session_label:chosenLabel,
 </script>
 
 <!-- ══════════ Riddim & Kompa on the Reformer — BROOKLYN booking overlay — Saturday, November 21 (DRAFT) ══════════ -->
-<div id="reformer-n21-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+<div id="reformer-n21-overlay" role="dialog" aria-modal="true" aria-labelledby="reformer-n21-dlg-title" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
   <div class="rf-modal">
     <button type="button" class="rf-x" id="reformer-n21-close" aria-label="Close">&times;</button>
     <div class="rf-eyebrow">Auric Movement</div>
-    <h2 class="rf-title">Riddim &amp; Kompa on the Reformer</h2>
+    <h2 id="reformer-n21-dlg-title" class="rf-title">Riddim &amp; Kompa on the Reformer</h2>
     <p class="rf-meta">Saturday, November 21 &middot; Maison Luxe Pilates &amp; Wellness, Brooklyn</p>
     <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session</p>
     <p class="rf-goodie">Every spot includes a complimentary goodie bag &#127873;</p>
@@ -8606,11 +8612,11 @@ session:chosen, session_label:chosenLabel,
 </script>
 
 <!-- ══ Pre-Turkey Burn booking overlay (Sun Nov 22, Valley Studio) ══ -->
-<div id="turkey-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+<div id="turkey-overlay" role="dialog" aria-modal="true" aria-labelledby="turkey-dlg-title" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
   <div class="rf-modal">
     <button type="button" class="rf-x" id="turkey-close" aria-label="Close">&times;</button>
     <div class="rf-eyebrow">Auric Movement</div>
-    <h2 class="rf-title">Riddim &#215; Kompa Pre-Turkey Burn</h2>
+    <h2 id="turkey-dlg-title" class="rf-title">Riddim &#215; Kompa Pre-Turkey Burn</h2>
     <p class="rf-meta"><span id="tb-head-date">Sunday, November 22</span> &middot; Valley Studio, West Hempstead NY</p>
     <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session &middot; limited spots</p>
     <p class="rf-goodie">Come burn it off before the holiday on the Reformer &#127831;</p>
@@ -8902,11 +8908,11 @@ session:chosen, session_label:chosenLabel,
 </script>
 
 <!-- ══ Winter Blues booking overlay (Sat Jan 23, Maison Luxe, Brooklyn) ══ -->
-<div id="winterbk-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+<div id="winterbk-overlay" role="dialog" aria-modal="true" aria-labelledby="winterbk-dlg-title" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
   <div class="rf-modal">
     <button type="button" class="rf-x" id="winterbk-close" aria-label="Close">&times;</button>
     <div class="rf-eyebrow">Auric Movement</div>
-    <h2 class="rf-title">New Year: Same Rhythm</h2>
+    <h2 id="winterbk-dlg-title" class="rf-title">New Year: Same Rhythm</h2>
     <p class="rf-meta"><span id="wbk-head-date">Saturday, January 23</span> &middot; Maison Luxe Pilates &amp; Wellness, Brooklyn NY</p>
     <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session &middot; limited spots</p>
     <p class="rf-goodie">Beat the blues, embrace the burn &mdash; Riddim &#215; Kompa vibes &#127471;&#127474;&#127469;&#127481;</p>
@@ -9195,11 +9201,11 @@ session:chosen, session_label:chosenLabel,
 </script>
 
 <!-- ══ Winter Blues booking overlay (Sun Jan 31, Valley Studio, West Hempstead) ══ -->
-<div id="wintervs-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+<div id="wintervs-overlay" role="dialog" aria-modal="true" aria-labelledby="wintervs-dlg-title" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
   <div class="rf-modal">
     <button type="button" class="rf-x" id="wintervs-close" aria-label="Close">&times;</button>
     <div class="rf-eyebrow">Auric Movement</div>
-    <h2 class="rf-title">New Year: Same Rhythm</h2>
+    <h2 id="wintervs-dlg-title" class="rf-title">New Year: Same Rhythm</h2>
     <p class="rf-meta"><span id="wvs-head-date">Sunday, January 31</span> &middot; Valley Studio, West Hempstead NY</p>
     <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session &middot; limited spots</p>
     <p class="rf-goodie">Beat the blues, embrace the burn &mdash; Riddim &#215; Kompa vibes &#127471;&#127474;&#127469;&#127481;</p>
@@ -9500,11 +9506,11 @@ session:chosen, session_label:chosenLabel,
 </script>
 
 <!-- ══ Post-Turkey Burn booking overlay (Nov 28, Valley Studio) ══ -->
-<div id="turkey28-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+<div id="turkey28-overlay" role="dialog" aria-modal="true" aria-labelledby="turkey28-dlg-title" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
   <div class="rf-modal">
     <button type="button" class="rf-x" id="turkey28-close" aria-label="Close">&times;</button>
     <div class="rf-eyebrow">Auric Movement</div>
-    <h2 class="rf-title">Post-Turkey Burn</h2>
+    <h2 id="turkey28-dlg-title" class="rf-title">Post-Turkey Burn</h2>
     <p class="rf-meta">Saturday, November 28 &middot; Valley Studio, West Hempstead NY</p>
     <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session &middot; 11:30 AM, 12:30 &amp; 1:30 PM</p>
     <p class="rf-goodie">Sweat off the Thanksgiving feast on the Reformer &#127831;</p>
@@ -9769,11 +9775,11 @@ session:chosen, session_label:chosenLabel,
 </script>
 
 <!-- ══ Halloween — "Shhh… Quiet on the Creek" booking overlay (Oct 24, Valley Studio) ══ -->
-<div id="halloween-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
+<div id="halloween-overlay" role="dialog" aria-modal="true" aria-labelledby="halloween-dlg-title" style="display:none;position:fixed;inset:0;background:rgba(44,26,14,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;">
   <div class="rf-modal">
     <button type="button" class="rf-x" id="halloween-close" aria-label="Close">&times;</button>
     <div class="rf-eyebrow">Auric Movement</div>
-    <h2 class="rf-title">Halloween Reformer Pilates</h2>
+    <h2 id="halloween-dlg-title" class="rf-title">Halloween Reformer Pilates</h2>
     <p class="rf-meta" style="font-style:italic;color:#a8642a;">Shhh&hellip; Quiet on the Creek.</p>
     <p class="rf-meta">Saturday, October 24 &middot; Valley Studio, West Hempstead NY</p>
     <p class="rf-meta"><strong>$45</strong> &middot; 45-minute session &middot; limited spots</p>
@@ -11107,11 +11113,33 @@ document.addEventListener('DOMContentLoaded', function() {
   // as the cards so a business added above appears in both places. Chips are
   // labels, not links — the card has one destination, and a row of competing
   // links is how a signpost stops working as a signpost.
+  // A partner's accent is their own brand colour, and several of them land
+  // under 4.5:1 as text on white -- the pink at 3.54, the green at 3.42.
+  // So the accent still draws the chip's border, and the label is drawn in
+  // the darkest version of that same colour that clears AA. Computed rather
+  // than hand-picked, so a partner added later is handled too.
+  function teaserInk(hex){
+    var m = /^#?([\da-f]{6})$/i.exec(hex || '');
+    if (!m) return '#2c2420';
+    var n = parseInt(m[1], 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    function chan(c){ c /= 255; return c <= 0.03928 ? c / 12.92
+                                 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    function ratioOnWhite(r, g, b){
+      var L = 0.2126 * chan(r) + 0.7152 * chan(g) + 0.0722 * chan(b);
+      return 1.05 / (L + 0.05);
+    }
+    var f = 1;
+    while (f > 0.1 && ratioOnWhite(r * f, g * f, b * f) < 4.5) { f -= 0.02; }
+    function hx(v){ return ('0' + Math.round(v).toString(16)).slice(-2); }
+    return '#' + hx(r * f) + hx(g * f) + hx(b * f);
+  }
+
   (function renderCircleTeaser(){
     var el = document.getElementById('bq-circle-teaser-list'); if(!el) return;
     el.innerHTML = AURIC_CIRCLE.map(function(b){
       return '<span style="display:inline-flex;align-items:center;gap:.3rem;background:#fff;border:1px solid '+b.accent+'33;'
-        + 'border-radius:999px;padding:.32rem .7rem;font-size:.78rem;font-weight:600;color:'+b.accent+';">'
+        + 'border-radius:999px;padding:.32rem .7rem;font-size:.78rem;font-weight:600;color:'+teaserInk(b.accent)+';">'
         + b.emoji + ' ' + b.name + '</span>';
     }).join('');
   })();
@@ -23679,7 +23707,7 @@ document.addEventListener('DOMContentLoaded', function() {
   .rf-wl-link{display:block;width:100%;margin:-.4rem 0 .8rem;padding:.55rem .8rem;border:1px dashed #c9a86a;border-radius:10px;background:#fbf3e2;color:#7a5322;font-family:'Jost',sans-serif;font-weight:600;font-size:.82rem;cursor:pointer;text-align:center;}
   .rf-wl-link:hover{background:#f6ead0;}
 </style>
-<div id="awl-overlay" class="awl-overlay" style="display:none;">
+<div id="awl-overlay" role="dialog" aria-modal="true" aria-labelledby="awl-title" class="awl-overlay" style="display:none;">
   <div class="awl-modal">
     <button type="button" class="awl-x" id="awl-close" aria-label="Close">&times;</button>
     <div class="awl-eyebrow">Auric Movement</div>
@@ -23966,5 +23994,128 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 
+<script>
+/* ──────────────────────────────────────────────────────────────────────
+   Booking overlays — dialog semantics and keyboard behaviour.
+
+   The ten booking overlays are opened from many different places, each
+   by setting style.display on the element. Rather than edit every one of
+   those call sites and risk the booking flow, this watches the elements
+   themselves and reacts when one becomes visible.
+
+     on open   remember what had focus, move focus into the dialog so a
+               screen reader announces it, and trap Tab inside
+     on close  put focus back where it was
+     Escape    closes, by clicking the dialog's own X, so whatever
+               cleanup that button already does still runs
+
+   The markup carries role="dialog" aria-modal="true" aria-labelledby,
+   which is what makes a screen reader treat it as a dialog at all; this
+   supplies the behaviour that markup promises.
+   ────────────────────────────────────────────────────────────────────── */
+(function(){
+  var IDS = ['reformer-overlay','reformer-bk-overlay','reformer-o10-overlay',
+             'reformer-n21-overlay','turkey-overlay','turkey28-overlay',
+             'halloween-overlay','winterbk-overlay','wintervs-overlay',
+             'awl-overlay'];
+
+  var FOCUSABLE = 'a[href],area[href],button:not([disabled]),' +
+    'input:not([type="hidden"]):not([disabled]),select:not([disabled]),' +
+    'textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+  function shown(el){
+    return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+  }
+  function isOpen(el){
+    return getComputedStyle(el).display !== 'none' && shown(el);
+  }
+  function focusables(el){
+    return Array.prototype.filter.call(el.querySelectorAll(FOCUSABLE), shown);
+  }
+  function panelOf(el){
+    return el.querySelector('.rf-modal, .awl-modal') || el;
+  }
+  function closerOf(el){
+    return el.querySelector('.rf-x, .awl-x, [aria-label="Close"]');
+  }
+
+  function wire(el){
+    var returnTo = null;
+
+    // Listening on the document, not the overlay: if anything moves focus
+    // outside the dialog, a key press would never reach a listener bound
+    // to the overlay, and the trap would silently stop working.
+    function onKey(e){
+      if (!isOpen(el)) return;
+
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        var x = closerOf(el);
+        if (x) { e.preventDefault(); x.click(); }
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      var f = focusables(el);
+      if (!f.length) { e.preventDefault(); return; }
+      var first = f[0], last = f[f.length - 1];
+
+      if (!el.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+
+    function put(node){
+      if (!node) return;
+      try { node.focus({ preventScroll: true }); } catch (err) { node.focus(); }
+    }
+
+    function opened(){
+      returnTo = document.activeElement;
+      document.addEventListener('keydown', onKey, true);
+      // Focus the panel rather than the first control, so the dialog's
+      // name and its opening text are read out instead of dropping the
+      // listener onto the close button with no context.
+      var p = panelOf(el);
+      if (!p.hasAttribute('tabindex')) p.setAttribute('tabindex', '-1');
+      put(p);
+    }
+
+    function closed(){
+      document.removeEventListener('keydown', onKey, true);
+      if (returnTo && document.contains(returnTo)) put(returnTo);
+      returnTo = null;
+    }
+
+    var was = isOpen(el);
+    if (was) opened();
+
+    new MutationObserver(function(){
+      var now = isOpen(el);
+      if (now === was) return;
+      was = now;
+      if (now) { opened(); } else { closed(); }
+    }).observe(el, { attributes: true,
+                     attributeFilter: ['style', 'class', 'hidden'] });
+  }
+
+  function init(){
+    IDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) wire(el);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 </body>
 </html>
