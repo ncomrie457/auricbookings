@@ -24006,7 +24006,9 @@ document.addEventListener('DOMContentLoaded', function() {
      on open   remember what had focus, move focus into the dialog so a
                screen reader announces it, and trap Tab inside
      on close  put focus back where it was
-     Escape    closes, by clicking the dialog's own X, so whatever
+     Escape    closes, but asks first once the visitor has typed something,
+               so a half-filled booking is never lost to a stray key press;
+               it closes by clicking the dialog's own X, so whatever
                cleanup that button already does still runs
 
    The markup carries role="dialog" aria-modal="true" aria-labelledby,
@@ -24041,6 +24043,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function wire(el){
     var returnTo = null;
+    var touched = false;   // has the visitor actually typed or chosen anything?
+
+    // Set by a real input/change event, not by inspecting field values:
+    // some fields are filled in by script when the dialog opens, and those
+    // should not count as the visitor's own work.
+    function onEdit(){ touched = true; }
 
     // Listening on the document, not the overlay: if anything moves focus
     // outside the dialog, a key press would never reach a listener bound
@@ -24050,7 +24058,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
       if (e.key === 'Escape' || e.key === 'Esc') {
         var x = closerOf(el);
-        if (x) { e.preventDefault(); x.click(); }
+        if (!x) return;
+        e.preventDefault();
+        if (touched && !window.confirm(
+              'Close this booking?\n\nWhat you have filled in will not be saved.')) {
+          return;
+        }
+        x.click();
         return;
       }
       if (e.key !== 'Tab') return;
@@ -24076,7 +24090,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function opened(){
       returnTo = document.activeElement;
+      touched = false;
       document.addEventListener('keydown', onKey, true);
+      el.addEventListener('input', onEdit, true);
+      el.addEventListener('change', onEdit, true);
       // Focus the panel rather than the first control, so the dialog's
       // name and its opening text are read out instead of dropping the
       // listener onto the close button with no context.
@@ -24087,6 +24104,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function closed(){
       document.removeEventListener('keydown', onKey, true);
+      el.removeEventListener('input', onEdit, true);
+      el.removeEventListener('change', onEdit, true);
+      touched = false;
       if (returnTo && document.contains(returnTo)) put(returnTo);
       returnTo = null;
     }
