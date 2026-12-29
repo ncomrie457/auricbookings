@@ -1,25 +1,45 @@
 -- ════════════════════════════════════════════════════════════════════
---  Optional — a tidy column for the 2027 form's "reformer or mat?"
+--  The 2027 form's "reformer or mat?" answer, plus the two columns it
+--  depends on.
 --
---  THE FORM WORKS WITHOUT THIS. If the column is missing it writes the
---  answer into the front of preferred_times instead ("Reformer only —
---  Weekend mornings"), the admin panel reads both shapes, and nothing is
---  lost. Run this only when you want the answer in its own CSV column.
+--  WHY ALL THREE: when equipment has no column of its own the form folds
+--  the answer into the front of preferred_times ("Reformer only —
+--  Weekend mornings") and the admin panel reads both shapes. That
+--  fallback only works if preferred_times exists. If it does not, the
+--  form drops to name/email/phone and the answer is discarded at save
+--  time — so this file adds location and preferred_times first.
 --
---  Additive and safe to re-run: on a database that already has it this
---  does nothing. Existing rows read NULL, which is what they are — they
---  were never asked.
+--  An earlier version of this file added equipment alone and then read
+--  preferred_times back, which failed with 42703 on a database that had
+--  never had the location columns added, and Supabase rolled the whole
+--  thing back. Running all three in order is what fixes that.
+--
+--  Already ran BLOOMING_INTEREST_LOCATION_SETUP.sql? Then the first two
+--  lines do nothing and you lose nothing by running this.
+--
+--  Additive and safe to re-run. Existing rows read NULL in the new
+--  columns, which is accurate: they were never asked, or the answer was
+--  dropped before the column existed. Those answers cannot be recovered.
 --
 --  HOW TO RUN: Supabase → SQL Editor → paste → Run.
 -- ════════════════════════════════════════════════════════════════════
 
 alter table public.blooming_interest
+  add column if not exists location text;
+
+alter table public.blooming_interest
+  add column if not exists preferred_times text;
+
+alter table public.blooming_interest
   add column if not exists equipment text;
 
---  Read it back. Rows that answered before the column existed carry the
---  answer at the front of preferred_times; this is where you would see
---  them, and there is no need to tidy them up — the panel reads both.
-select name, email, phone, equipment, preferred_times, created_at
+--  Read it back. Rows that answered while preferred_times existed but
+--  equipment did not carry the answer at the front of preferred_times;
+--  this is where you would see them, and there is no need to tidy them
+--  up — the panel reads both. Rows from before either column existed
+--  read NULL throughout: those answers were discarded at save time.
+select name, email, phone, location, equipment, preferred_times, created_at
 from   public.blooming_interest
-where  source = '2027-interest' or event = 'auric-2027'
+where  source in ('2027-interest','riddim-interest')
+    or event  in ('auric-2027','riddim-kompa-next')
 order  by created_at;
