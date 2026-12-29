@@ -4057,12 +4057,54 @@
             background:#000;border:1px solid #ece0cf;}
           .bq-vtesti-grid figcaption{font-family:'Jost',sans-serif;font-size:.78rem;
             color:var(--text-muted);text-align:center;padding-top:.5rem;}
+          /* Colours here are literals rather than tokens because they were
+             each checked against this card's background: #856e5c is 4.64:1
+             and #2c2420 is 13.9:1, both clear of the 4.5:1 AA floor. */
+          .bq-vtesti-tx{font-family:'Jost',sans-serif;margin-top:.55rem;}
+          .bq-vtesti-tx summary{font-size:.78rem;color:#856e5c;cursor:pointer;
+            text-align:center;padding:.3rem 0;}
+          .bq-vtesti-tx summary:hover{text-decoration:underline;}
+          .bq-vtesti-tx > div{font-size:.82rem;line-height:1.6;color:#2c2420;
+            background:#fdfbf7;border:1px solid #ece0cf;border-radius:12px;
+            padding:.9rem 1rem;margin-top:.4rem;text-align:left;}
+          .bq-vtesti-tx p{margin:0 0 .7rem;}
+          .bq-vtesti-tx p:last-child{margin-bottom:0;}
         </style>
         <div class="bq-vtesti-grid">
           <figure>
             <video src="testimonials.mp4" poster="testimonials-poster.jpg" controls playsinline
-                   preload="none" aria-label="Three guests talking about their class at Auric Movement"></video>
+                   preload="none" aria-label="Three guests talking about their class at Auric Movement">
+              <!-- Captions, not subtitles: kind="captions" is the one that
+                   announces itself as serving deaf and hard-of-hearing
+                   viewers, and it is what the audio here needs. default puts
+                   them on without the viewer hunting for the CC button. -->
+              <track kind="captions" src="testimonials.vtt" srclang="en" label="English" default>
+            </video>
             <figcaption>Three guests, in their own words &#183; straight after class</figcaption>
+            <!-- A transcript as well as captions. Captions serve somebody
+                 watching; a transcript serves somebody who would rather read
+                 it, is on a braille display, or wants to search it. -->
+            <details class="bq-vtesti-tx">
+              <summary>Read the transcript</summary>
+              <div>
+                <p><b>Guest 1</b> &#8212; The class was great. I thoroughly enjoyed
+                myself. Like, my body hurt, my body ached, but you know what? I got
+                my workout in, and it wasn&#39;t as hard as it was made out to be.
+                The more that you come, the more that you feel great. Like, my body,
+                I feel taller. How about that? Like, I feel my body aligns. How about
+                that? You know, like, I feel stronger, I feel good, and I would take
+                this class again.</p>
+                <p><b>Guest 2</b> &#8212; As always, the class with Niara is amazing.
+                She always gives a perfect blend of advanced, but balancing,
+                stability practice. Can&#39;t go wrong with the class from Niara.</p>
+                <p><b>Guest 3</b> &#8212; &#8230;I was going to be exhausted. I&#39;m
+                actually so refreshed. This is my first time in this class, and I
+                thought I was going to be overwhelmed. But the instructor, Niara, she
+                was amazing. She put her all into the class, and I feel, like,
+                focused, I feel energized, I feel ready to start my day. Okay, thank
+                you.</p>
+              </div>
+            </details>
           </figure>
         </div>
       </div>
@@ -7007,6 +7049,7 @@ Can't wait to move and connect with you!</textarea>
         <li>Visible focus indicators on all interactive elements</li>
         <li>Alt text on meaningful images</li>
         <li>Color contrast of at least 4.5:1 for body text, verified with automated testing against WCAG 2.1 AA</li>
+        <li>Captions on our guest testimonial video, with the speakers identified, plus a written transcript below it</li>
         <li>Honor of the <code>prefers-reduced-motion</code> setting (animations are minimized when this is enabled in your operating system)</li>
         <li>Skip-to-main-content link for screen reader and keyboard users</li>
         <li>Live region announcements (<code>aria-live</code>) for status updates</li>
@@ -7019,7 +7062,6 @@ Can't wait to move and connect with you!</textarea>
       <p>Despite our efforts, some content may not yet be fully accessible:</p>
       <ul>
         <li>Embedded YouTube videos rely on YouTube's built-in player accessibility &#8212; captions depend on the source video.</li>
-        <li>Our guest testimonial video does not yet have captions. A captioned version is in progress; in the meantime, email us and we will send you a written transcript.</li>
         <li>Third-party tools embedded on this site (Stripe payment buttons, EmailJS forms) follow those providers' accessibility implementations, which we cannot fully control.</li>
       </ul>
       <h4>6. Feedback &amp; Requests</h4>
